@@ -1,0 +1,4770 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sát Thát! Hành Trình Bạch Đằng</title>
+<!-- Google Fonts: Cinzel cho tiêu đề cổ kính, Be Vietnam Pro cho nội dung tiếng Việt rõ ràng -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-red: #8C1D26;        /* Đỏ sơn son Đại Việt */
+    --primary-red-dark: #5A1016;   /* Đỏ sẫm triều đình */
+    --primary-red-light: #C23B45;  /* Đỏ tươi cờ trận */
+    --gold-royal: #D4AF37;         /* Vàng hoàng kim */
+    --gold-dark: #AA820A;          /* Vàng cổ kính */
+    --gold-light: #F7E7B4;         /* Vàng tơ tằm */
+    --paper-bg: #FDF6E2;           /* Giấy bản cổ */
+    --paper-bg-dark: #F3E4C1;      /* Giấy bản cũ sẫm */
+    --paper-line: #E5CFA0;         /* Đường viền giấy bản */
+    --ink-dark: #1E1712;           /* Mực tàu */
+    --ink-soft: #4E3E34;           /* Mực tàu pha loãng */
+    --jade-green: #1E503F;         /* Xanh ngọc bích */
+    --jade-light: #E4F1EC;         /* Ngọc bích nhạt */
+    --water-blue: #1A5470;         /* Xanh nước sông Bạch Đằng */
+    --water-light: #2C789E;        /* Làn nước lấp lánh */
+    --shadow-main: 0 12px 36px rgba(30, 23, 18, 0.15);
+    --shadow-gold: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  
+  body {
+    min-height: 100vh;
+    background: 
+      radial-gradient(circle at 50% 30%, rgba(253, 246, 226, 0.4) 0%, rgba(229, 207, 160, 0.25) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url%28%23noise%29'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M9,15 C20,5 30,5 45,15 C60,5 70,5 85,15' fill='none' stroke='%23e5cfa0' stroke-width='0.4' opacity='0.25'/%3E%3Cpath d='M9,35 C20,25 30,25 45,35 C60,25 70,25 85,35' fill='none' stroke='%23e5cfa0' stroke-width='0.4' opacity='0.25'/%3E%3C/svg%3E"),
+      var(--paper-bg);
+    background-attachment: fixed;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--ink-dark);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 14px 60px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== TRỐNG ĐỒNG ĐÔNG SƠN - HỌA TIẾT CHUẨN LỊCH SỬ ===== */
+  .bg-dongson-drum {
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='98' fill='none' stroke='%23d4af37' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='100' r='94' fill='none' stroke='%23d4af37' stroke-width='0.8' stroke-dasharray='2,2'/%3E%3Ccircle cx='100' cy='100' r='88' fill='none' stroke='%23d4af37' stroke-width='1'/%3E%3Cg transform='translate%28100,100%29'%3E%3Cpath d='M0,-20 L4,-6 L18,-15 L7,-2 L20,0 L7,2 L18,15 L4,6 L0,20 L-4,6 L-18,15 L-7,2 L-20,0 L-7,-2 L-18,-15 L-4,-6 Z' fill='%23d4af37'/%3E%3Ccircle cx='0' cy='0' r='24' fill='none' stroke='%23d4af37' stroke-width='1'/%3E%3Ccircle cx='0' cy='0' r='32' fill='none' stroke='%23d4af37' stroke-width='0.8' stroke-dasharray='3,2'/%3E%3Ccircle cx='0' cy='0' r='50' fill='none' stroke='%23d4af37' stroke-width='1'/%3E%3Cg transform='rotate%280%29 translate%280, -68%29'%3E%3Cpath d='M-15,0 C-5,-10 15,-10 25,-2 C12,-5 0,-2 -10,3 C-8,8 -4,12 -5,15 C-8,12 -12,5 -15,0 Z' fill='%23d4af37'/%3E%3C/g%3E%3Cg transform='rotate%2890%29 translate%280, -68%29'%3E%3Cpath d='M-15,0 C-5,-10 15,-10 25,-2 C12,-5 0,-2 -10,3 C-8,8 -4,12 -5,15 C-8,12 -12,5 -15,0 Z' fill='%23d4af37'/%3E%3C/g%3E%3Cg transform='rotate%28180%29 translate%280, -68%29'%3E%3Cpath d='M-15,0 C-5,-10 15,-10 25,-2 C12,-5 0,-2 -10,3 C-8,8 -4,12 -5,15 C-8,12 -12,5 -15,0 Z' fill='%23d4af37'/%3E%3C/g%3E%3Cg transform='rotate%28270%29 translate%280, -68%29'%3E%3Cpath d='M-15,0 C-5,-10 15,-10 25,-2 C12,-5 0,-2 -10,3 C-8,8 -4,12 -5,15 C-8,12 -12,5 -15,0 Z' fill='%23d4af37'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='80' fill='none' stroke='%23d4af37' stroke-width='1.2'/%3E%3Ccircle cx='0' cy='0' r='84' fill='none' stroke='%23d4af37' stroke-width='2' stroke-dasharray='4,4'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .left-drum  { left: -240px; top: 8%;  animation: rotateDrum 120s linear infinite; }
+  .right-drum { right: -240px; bottom: 4%; animation: rotateDrum 150s linear infinite reverse; }
+
+  @keyframes rotateDrum {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ===== MÂY TƯỜNG VÂN 3D THẬT ===== */
+  .cloud-3d {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 50%;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+  /* Mây 1 - góc trên trái lớn */
+  .cloud-1 {
+    width: 260px; height: 90px;
+    top: 18px; left: -40px;
+    filter: drop-shadow(0 12px 18px rgba(180,140,40,0.28));
+    animation: floatC1 9s ease-in-out infinite alternate;
+  }
+  /* Mây 2 - góc trên phải */
+  .cloud-2 {
+    width: 200px; height: 70px;
+    top: 60px; right: 10px;
+    filter: drop-shadow(0 10px 14px rgba(180,140,40,0.22));
+    animation: floatC2 12s ease-in-out infinite alternate;
+  }
+  /* Mây 3 - giữa trái nhỏ */
+  .cloud-3 {
+    width: 150px; height: 55px;
+    top: 35%; left: 5px;
+    filter: drop-shadow(0 8px 12px rgba(180,140,40,0.18));
+    animation: floatC3 15s ease-in-out infinite alternate;
+  }
+  /* Mây 4 - dưới phải */
+  .cloud-4 {
+    width: 180px; height: 65px;
+    bottom: 14%; right: -20px;
+    filter: drop-shadow(0 10px 16px rgba(180,140,40,0.2));
+    animation: floatC4 11s ease-in-out infinite alternate;
+  }
+  /* Mây 5 - giữa phải nhỏ */
+  .cloud-5 {
+    width: 130px; height: 48px;
+    top: 52%; right: 30px;
+    filter: drop-shadow(0 6px 10px rgba(180,140,40,0.15));
+    animation: floatC5 17s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatC1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(22px, 12px) scale(1.04); }
+  }
+  @keyframes floatC2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-18px, 8px) scale(0.96); }
+  }
+  @keyframes floatC3 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(14px, -10px) scale(1.03); }
+  }
+  @keyframes floatC4 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-20px, -8px) scale(0.97); }
+  }
+  @keyframes floatC5 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-12px, 10px) scale(1.05); }
+  }
+
+  /* Ẩn các đám mây ::before / ::after cũ */
+  body::before, body::after { display: none; }
+
+  /* Câu đối liễn treo hai bên ở màn hình lớn */
+  .scroll-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    top: 75px;
+    width: 56px;
+    z-index: 100;
+    pointer-events: none;
+    animation: swayBanner 4.5s ease-in-out infinite alternate;
+    transform-origin: top center;
+  }
+  .banner-left {
+    left: calc(50vw - 370px - 82px);
+    animation-delay: 0s;
+  }
+  .banner-right {
+    right: calc(50vw - 370px - 82px);
+    animation-delay: -2.25s;
+  }
+  .scroll-wood {
+    width: 68px;
+    height: 10px;
+    background: linear-gradient(90deg, #3a2202, #8b5a2b, #aa820a, #8b5a2b, #3a2202);
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+  }
+  .scroll-wood.top { margin-bottom: -2px; }
+  .scroll-wood.bottom { margin-top: -2px; }
+  .scroll-body {
+    background: 
+      linear-gradient(to right, rgba(90, 16, 22, 0.15) 0%, transparent 8%, transparent 92%, rgba(90, 16, 22, 0.15) 100%),
+      linear-gradient(to bottom, var(--primary-red-dark), var(--primary-red), var(--primary-red-dark));
+    border-left: 2px solid var(--gold-royal);
+    border-right: 2px solid var(--gold-royal);
+    padding: 24px 6px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    letter-spacing: 5px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    text-shadow: 1px 1px 0px var(--gold-dark), 2px 2px 4px rgba(0,0,0,0.6);
+    border-radius: 3px;
+  }
+  .scroll-tassel {
+    width: 2px;
+    height: 30px;
+    background: var(--gold-royal);
+    position: relative;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+  }
+  .scroll-tassel::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: -5px;
+    width: 12px;
+    height: 12px;
+    background: var(--gold-royal);
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+  @keyframes swayBanner {
+    0% { transform: rotate(-1.5deg); }
+    100% { transform: rotate(1.5deg); }
+  }
+
+  @media (max-width: 1199px) {
+    .scroll-banner { display: none !important; }
+  }
+
+  /* ===== VIỀN SÓNG NƯỚC THỦY BA ===== */
+  .bg-thuy-ba {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.22;
+    background-repeat: repeat-x;
+    background-position: bottom;
+    background-size: 110px 80px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 80'%3E%3Cpath d='M0,80 C14,60 28,60 42,80 C56,60 70,60 84,80 C98,60 110,60 110,80' fill='none' stroke='%23D4AF37' stroke-width='2.2'/%3E%3Cpath d='M0,72 C12,54 24,54 36,72 C48,54 60,54 72,72 C84,54 96,54 110,72' fill='none' stroke='%23AA820A' stroke-width='1.5'/%3E%3Cpath d='M0,63 C9,48 18,48 27,63 C36,48 45,48 55,63 C64,48 73,48 82,63 C91,48 100,48 110,63' fill='none' stroke='%23D4AF37' stroke-width='0.9'/%3E%3Ccircle cx='21' cy='56' r='3.5' fill='none' stroke='%23AA820A' stroke-width='1'/%3E%3Ccircle cx='63' cy='56' r='3.5' fill='none' stroke='%23AA820A' stroke-width='1'/%3E%3Ccircle cx='105' cy='56' r='3.5' fill='none' stroke='%23AA820A' stroke-width='1'/%3E%3Cpath d='M8,48 Q12,40 10,35 Q6,30 4,36' fill='none' stroke='%23D4AF37' stroke-width='1.2'/%3E%3Cpath d='M48,48 Q52,40 50,35 Q46,30 44,36' fill='none' stroke='%23D4AF37' stroke-width='1.2'/%3E%3Cpath d='M88,48 Q92,40 90,35 Q86,30 84,36' fill='none' stroke='%23D4AF37' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+
+  #app {
+    width: 100%;
+    max-width: 740px;
+    position: relative;
+    z-index: 10;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* ---------- Mute/Audio Button ---------- */
+  .mute-toggle-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    background: rgba(253, 246, 226, 0.95);
+    border: 2px solid var(--gold-royal);
+    color: var(--primary-red);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .mute-toggle-btn:hover {
+    background: var(--primary-red);
+    color: #fff;
+    border-color: var(--primary-red-dark);
+    transform: translateY(-1px);
+  }
+  .mute-toggle-btn.muted {
+    color: var(--ink-soft);
+    border-color: var(--paper-line);
+    background: rgba(234, 221, 192, 0.8);
+  }
+
+  /* ---------- Chibi Companion ---------- */
+  .companion-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(253, 246, 226, 0.95), rgba(245, 230, 196, 0.95));
+    border: 2px solid var(--gold-royal);
+    border-radius: 18px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-main);
+    position: relative;
+    border-bottom-width: 4px;
+  }
+  .chibi-avatar {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .chibi-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.15));
+  }
+  .chibi-bubble {
+    flex-grow: 1;
+    position: relative;
+    background: var(--primary-red-dark);
+    color: var(--gold-light);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    border: 1px solid var(--gold-royal);
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+  }
+  .chibi-bubble::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 8px 8px 8px 0;
+    border-style: solid;
+    border-color: transparent var(--gold-royal) transparent transparent;
+  }
+  .chibi-bubble::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 7px 7px 7px 0;
+    border-style: solid;
+    border-color: transparent var(--primary-red-dark) transparent transparent;
+  }
+  .chibi-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--gold-royal);
+    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .chibi-text {
+    color: #FFFDF5;
+    font-weight: 500;
+  }
+
+  /* Chibi Animations */
+  @keyframes chibiBreath {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-3px) scaleY(1.03); }
+  }
+  @keyframes chibiJump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-12px) scaleX(0.88) scaleY(1.15); }
+    50% { transform: translateY(0) scaleX(1.1) scaleY(0.9); }
+    75% { transform: translateY(-6px) scale(1.03); }
+  }
+  @keyframes chibiShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px) rotate(-3deg); }
+    40%, 80% { transform: translateX(5px) rotate(3deg); }
+  }
+  .animate-chibi-breath { animation: chibiBreath 3s ease-in-out infinite; }
+  .animate-chibi-jump { animation: chibiJump 0.6s ease-out; }
+  .animate-chibi-shake { animation: chibiShake 0.5s ease-in-out; }
+
+  /* ---------- Topbar / River Progress ---------- */
+  .topbar {
+    background: linear-gradient(180deg, #FFFDF7, var(--paper-bg-dark));
+    border: 2px solid var(--gold-royal);
+    border-bottom-width: 4px;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-main);
+    position: relative;
+    overflow: hidden;
+  }
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .topbar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-dark);
+    font-weight: bold;
+    border-left: 3px solid var(--primary-red);
+    padding-left: 8px;
+  }
+  .score-pill {
+    background: var(--primary-red);
+    color: #FFF;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 8px rgba(140,29,38,0.25);
+    border: 1px solid var(--primary-red-dark);
+  }
+
+  /* Animated River Progress */
+  .river-container {
+    position: relative;
+    height: 46px;
+    margin-top: 6px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e3d2aa;
+    border: 1.5px solid var(--paper-line);
+  }
+  .river-svg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+  }
+  .river-fill-bg {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: 
+      linear-gradient(180deg, var(--water-light), var(--water-blue)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20' viewBox='0 0 80 20'%3E%3Cpath d='M0 10 Q 20 5, 40 10 T 80 10 L 80 20 L 0 20 Z' fill='%231A5470' opacity='0.35'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: 0 bottom;
+    background-size: 40px 10px;
+    animation: waveScroll 2.2s linear infinite;
+    border-radius: 10px 0 0 10px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0.85;
+  }
+  
+  /* Cọc gỗ Bạch Đằng */
+  .stakes {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 12px 6px;
+    z-index: 5;
+  }
+  .stake {
+    width: 14.5px;
+    height: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20'%3E%3Cpath d='M5,0 L8,6 L2,6 Z' fill='%23B0C4DE' stroke='%234682B4' stroke-width='0.8'/%3E%3Cpath d='M2,6 L8,6 L7,20 L3,20 Z' fill='%238B5A2B' stroke='%235C3A21' stroke-width='0.8'/%3E%3Cpath d='M5,0 L6,6 L5,6 Z' fill='%23FFF' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateY(12px);
+    opacity: 0.45;
+  }
+  .stake.done {
+    transform: translateY(0) scale(1.2);
+    opacity: 1;
+    filter: drop-shadow(0 0 4px var(--gold-royal));
+  }
+
+  /* Thuyền Rồng Đại Việt */
+  .dragon-boat {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    transform: translateX(-50%);
+    transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 6;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+    animation: boatSway 2.5s ease-in-out infinite;
+  }
+  @keyframes boatSway {
+    0%, 100% { transform: translateX(-50%) rotate(0deg) translateY(0); }
+    50% { transform: translateX(-50%) rotate(2deg) translateY(-2px); }
+  }
+
+  /* ---------- Scroll Card (Hộp cuộn thư) ---------- */
+  .scroll-wrap {
+    position: relative;
+    margin: 25px 0 35px;
+    animation: scrollOpen 0.75s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    transform-origin: center;
+  }
+  @keyframes scrollOpen {
+    0% { transform: scaleY(0.02); opacity: 0.2; }
+    100% { transform: scaleY(1); opacity: 1; }
+  }
+  .scroll-roller {
+    height: 24px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--primary-red-dark) 0%, var(--gold-royal) 40%, var(--gold-dark) 60%, var(--primary-red-dark) 100%);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.4);
+    position: relative;
+    z-index: 2;
+  }
+  .scroll-roller::before, .scroll-roller::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 20px;
+    height: 36px;
+    border-radius: 6px;
+    background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-royal) 60%, var(--gold-dark) 100%);
+    border: 1px solid var(--primary-red-dark);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  }
+  .scroll-roller::before { left: -10px; }
+  .scroll-roller::after { right: -10px; }
+
+  .card {
+    background: 
+      linear-gradient(to right, rgba(140, 29, 38, 0.04) 0%, transparent 6%, transparent 94%, rgba(140, 29, 38, 0.04) 100%),
+      radial-gradient(ellipse at 50% 50%, #FFFDF7 0%, var(--paper-bg-dark) 100%);
+    border-left: 2px solid var(--gold-royal);
+    border-right: 2px solid var(--gold-royal);
+    padding: 32px 28px;
+    margin: -4px 0;
+    box-shadow: 
+      0 12px 32px rgba(30, 23, 18, 0.15),
+      inset 0 0 20px rgba(212, 175, 55, 0.18);
+    position: relative;
+    z-index: 1;
+    min-height: 200px;
+    border-radius: 4px;
+  }
+
+  /* Decorative corners */
+  .corner-decor {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    pointer-events: none;
+    opacity: 0.85;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 50 50' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2 H48 M2 2 V48' stroke='%23D4AF37' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M6 6 H36 M6 6 V36' stroke='%23AA820A' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M12,12 Q22,8 32,18 T18,32 T12,12' stroke='%23D4AF37' stroke-width='1.5' fill='none'/%3E%3Cpath d='M18,18 C22,14 26,16 24,21 C21,24 16,21 18,18' stroke='%23D4AF37' stroke-width='1' fill='none'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23D4AF37'/%3E%3C/svg%3E");
+  }
+  .corner-tl { top: 6px; left: 6px; }
+  .corner-tr { top: 6px; right: 6px; transform: rotate(90deg); }
+  .corner-bl { bottom: 6px; left: 6px; transform: rotate(-90deg); }
+  .corner-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
+
+  /* Imprial Stamp "Sát Thát" Effect */
+  .sat-that-stamp {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 102px;
+    height: 102px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%238C1D26' stroke-width='3.5' stroke-dasharray='35 2 10 1 45 3 20 2'/%3E%3Ccircle cx='50' cy='50' r='41' fill='none' stroke='%238C1D26' stroke-width='1.2' stroke-dasharray='15 3 35 1 20 2'/%3E%3Ctext x='50' y='45' font-family='Cinzel' font-size='12' font-weight='900' fill='%238C1D26' text-anchor='middle'%3ESÁT THÁT%3C/text%3E%3Cline x1='20' y1='52' x2='80' y2='52' stroke='%238C1D26' stroke-width='1.5' stroke-dasharray='8 2 15 1 10 2'/%3E%3Ctext x='50' y='70' font-family='Cinzel Decorative' font-size='15' font-weight='900' fill='%238C1D26' text-anchor='middle'%3E%E6%AE%BA %E9%9F%83%3C/text%3E%3Cpath d='M15 15 L25 35 M85 20 L75 50 M30 80 L50 65 M10 60 L40 75' stroke='%23FFFDF2' stroke-width='1.8'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: rotate(-15deg) scale(3.5);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .sat-that-stamp.stamped {
+    animation: stampImpact 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  @keyframes stampImpact {
+    0% { transform: rotate(-35deg) scale(4.5); opacity: 0; }
+    80% { transform: rotate(-12deg) scale(0.9); opacity: 0.95; }
+    100% { transform: rotate(-15deg) scale(1); opacity: 0.85; }
+  }
+
+  .q-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(140, 29, 38, 0.1);
+    color: var(--primary-red-dark);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(140, 29, 38, 0.15);
+  }
+  .q-counter {
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    float: right;
+    background: rgba(170, 130, 10, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(170, 130, 10, 0.15);
+  }
+  .q-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.28rem;
+    line-height: 1.55;
+    margin: 10px 0 22px;
+    font-weight: 700;
+    color: var(--primary-red-dark);
+    text-shadow: 0.5px 0.5px 0px rgba(255,255,255,0.8);
+  }
+
+  /* ---------- MC Options ---------- */
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .opt-btn {
+    text-align: left;
+    font-size: 1rem;
+    padding: 15px 18px;
+    padding-left: 20px;
+    border-radius: 12px;
+    border: 2px solid var(--paper-line);
+    background: #FFFDF7;
+    color: var(--ink-dark);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-family: inherit;
+    font-weight: 500;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+  }
+  .opt-btn::before {
+    content: "⚔️";
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: all 0.25s ease;
+    font-size: 0.95rem;
+  }
+  .opt-btn:hover:not(:disabled) {
+    padding-left: 35px;
+    border-color: var(--gold-royal);
+    background: #FFFDF7;
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.18);
+  }
+  .opt-btn:hover:not(:disabled)::before {
+    left: 12px;
+    opacity: 0.85;
+  }
+  .opt-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    background: var(--jade-light);
+    border-color: var(--jade-green);
+    color: var(--jade-green);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(30,80,63,0.15);
+    animation: popIn 0.35s ease;
+    padding-left: 35px;
+  }
+  .opt-btn.correct::before {
+    content: "🏆";
+    left: 12px;
+    opacity: 1;
+  }
+  .opt-btn.wrong {
+    background: #F3E0D3;
+    border-color: var(--primary-red);
+    color: var(--primary-red-dark);
+    box-shadow: 0 4px 12px rgba(140,29,38,0.1);
+    animation: shake 0.4s ease;
+    padding-left: 35px;
+  }
+  .opt-btn.wrong::before {
+    content: "💥";
+    left: 12px;
+    opacity: 1;
+  }
+
+
+  /* ---------- Matching (Nối) ---------- */
+  .match-cols { display: flex; gap: 16px; }
+  .match-col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .match-item {
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid var(--paper-line);
+    background: #FFFDF7;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    line-height: 1.45;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+  }
+  .match-item:hover {
+    border-color: var(--gold-royal);
+    background: #FFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(170, 130, 10, 0.12);
+  }
+  .match-item.selected {
+    border-color: var(--primary-red);
+    background: #F9EBEB;
+    color: var(--primary-red-dark);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(140,29,38,0.15);
+    transform: scale(1.02);
+  }
+  .match-item.matched {
+    border-color: var(--jade-green);
+    background: var(--jade-light);
+    color: var(--jade-green);
+    font-weight: 700;
+    cursor: default;
+    box-shadow: 0 2px 6px rgba(30,80,63,0.1);
+  }
+  .match-item.wrongflash {
+    animation: shake 0.4s ease;
+    border-color: var(--primary-red);
+    background: #F3E0D3;
+  }
+
+  /* ---------- Ordering (Sắp xếp) ---------- */
+  .order-slots { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .order-slot {
+    min-height: 52px;
+    border: 2px dashed var(--gold-royal);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 0.94rem;
+    background: rgba(245, 230, 196, 0.4);
+    gap: 12px;
+    transition: all 0.2s ease;
+  }
+  .order-slot .num {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--primary-red);
+    font-size: 1.1rem;
+    min-width: 24px;
+    border-right: 1px solid var(--paper-line);
+    padding-right: 8px;
+  }
+  .order-slot.filled {
+    border-style: solid;
+    border-color: var(--gold-royal);
+    background: #FFFDF7;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+  }
+  .order-slot.filled:hover {
+    border-color: var(--primary-red);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+  }
+  .order-pool { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .order-chip {
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--paper-line);
+    background: #FFFDF7;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+  }
+  .order-chip:hover {
+    border-color: var(--gold-royal);
+    background: #FFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(170, 130, 10, 0.12);
+  }
+  .order-slots.wrongflash { animation: shake 0.4s ease; }
+  .order-slots.correctflash .order-slot {
+    border-color: var(--jade-green);
+    background: var(--jade-light);
+    color: var(--jade-green);
+  }
+
+  /* ---------- Open Ended (Tự luận) ---------- */
+  .open-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--paper-line);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+    background: #FFFDF7;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    transition: all 0.2s ease;
+  }
+  .open-input:focus {
+    outline: none;
+    border-color: var(--gold-royal);
+    background: #FFF;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+  }
+  .open-input.wrongflash { animation: shake 0.4s ease; border-color: var(--primary-red); background: #F3E0D3; }
+  .open-input.correctflash { border-color: var(--jade-green); background: var(--jade-light); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary-red), var(--primary-red-dark));
+    color: #FFF;
+    border: 1px solid var(--primary-red-dark);
+    box-shadow: 0 4px 12px rgba(140, 29, 38, 0.35);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-red-light), var(--primary-red));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(140, 29, 38, 0.45);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled {
+    background: #cfa8ac;
+    border-color: #d1b8ba;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-royal), var(--gold-dark));
+    color: #3e2603;
+    border: 1px solid var(--gold-dark);
+    box-shadow: var(--shadow-gold);
+  }
+  .btn-gold:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-royal));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.45);
+  }
+  .btn-gold:active { transform: translateY(0); }
+  .btn-row {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback.show { display: flex; animation: popIn 0.3s ease; }
+  .feedback.ok { background: var(--jade-light); color: var(--jade-green); border: 1.5px solid var(--jade-green); }
+  .feedback.bad { background: #F3E0D3; color: var(--primary-red-dark); border: 1.5px solid var(--primary-red); }
+
+  /* ---------- Historical Wisdom Scroll (Sách Sử Ghi Nhớ) ---------- */
+  .wisdom-scroll {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: linear-gradient(180deg, #FBF7EB, #F5E6C4);
+    border-left: 4px solid var(--gold-royal);
+    border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(170, 130, 10, 0.05), 0 4px 12px rgba(0,0,0,0.04);
+    animation: slideDownIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+  .wisdom-scroll::before {
+    content: "📜 Sử sách chép rằng...";
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--primary-red);
+    margin-bottom: 8px;
+    border-bottom: 1px dashed var(--gold-royal);
+    padding-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+  .wisdom-text {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  @keyframes slideDownIn {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Hero & End screens ---------- */
+  .hero {
+    text-align: center;
+    padding: 40px 30px;
+    border-radius: 24px;
+    background: 
+      linear-gradient(135deg, rgba(140, 29, 38, 0.04) 0%, rgba(212, 175, 55, 0.04) 100%),
+      radial-gradient(ellipse at 50% 50%, #FFFDF7 0%, var(--paper-bg-dark) 100%);
+    border: 3px double var(--gold-royal);
+    border-bottom-width: 5px;
+    box-shadow: var(--shadow-main);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+  }
+  .hero .emoji { font-size: 4rem; margin-bottom: 12px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.1rem;
+    color: var(--primary-red);
+    text-shadow: 1px 1px 0px var(--gold-royal), 2px 2px 0px rgba(90, 16, 22, 0.2);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .hero .sub {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+  }
+  .rules {
+    text-align: left;
+    background: #FFFDF7;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    border: 2px solid var(--paper-line);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+  }
+  .rules h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-red-dark);
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--gold-royal);
+    padding-bottom: 4px;
+    display: inline-block;
+  }
+  .rules li {
+    margin-bottom: 10px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--ink-dark);
+    list-style-type: none;
+    position: relative;
+    padding-left: 20px;
+  }
+  .rules li::before {
+    content: "🛡️";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 0.9rem;
+  }
+  .end-score {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: var(--primary-red);
+    margin: 12px 0 4px;
+    font-family: 'Playfair Display', Georgia, serif;
+    text-shadow: 1px 1px 0 var(--gold-royal), 2px 2px 4px rgba(0,0,0,0.1);
+  }
+  .end-tier {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .end-msg {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ---------- Keyframes ---------- */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.92); opacity: 0.4; }
+    60% { transform: scale(1.02); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* Confetti */
+  #confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+  .confetti-piece { position: absolute; top: -16px; border-radius: 2px; opacity: 0.95; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
+
+  /* Bia Đá Khắc Tên vinh danh */
+  .stone-stele {
+    background: 
+      linear-gradient(to bottom, #ded5c5 0%, #c4b69d 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='1.5' fill='%238c7f6c' opacity='0.25'/%3E%3C/svg%3E");
+    border: 5px double #5c5243;
+    border-radius: 20px 20px 8px 8px;
+    padding: 24px;
+    color: var(--ink-dark);
+    box-shadow: 
+      0 16px 36px rgba(0,0,0,0.3),
+      inset 0 0 25px rgba(0,0,0,0.15);
+    margin: 22px auto;
+    max-width: 490px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+  }
+  .stone-stele::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 6px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* Hoành phi cổ phong */
+  .hoanh-phi {
+    background: linear-gradient(135deg, #5A1016, var(--primary-red-dark), #5A1016);
+    border: 4px double var(--gold-royal);
+    box-shadow: 
+      0 10px 25px rgba(0,0,0,0.3), 
+      inset 0 0 15px rgba(212,175,55,0.4),
+      0 0 0 2px var(--primary-red-dark);
+    padding: 12px 28px;
+    display: inline-block;
+    margin: 10px auto 20px;
+    position: relative;
+    border-radius: 4px;
+  }
+  .hoanh-phi span {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 2.1rem;
+    color: var(--gold-light);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 
+      2px 2px 0px var(--gold-dark), 
+      4px 4px 8px rgba(0, 0, 0, 0.6);
+    display: block;
+  }
+
+  /* Vân nước cuộn nhấp nhô của sông Bạch Đằng */
+  @keyframes waveScroll {
+    from { background-position-x: 0; }
+    to { background-position-x: 40px; }
+  }
+  @keyframes waveFlow {
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -15; }
+  }
+  .boat-wave {
+    animation: waveFlow 1.5s linear infinite;
+  }
+
+  @media (max-width: 580px) {
+    .match-cols { flex-direction: column; gap: 10px; }
+    .card { padding: 22px 18px; }
+    .q-text { font-size: 1.12rem; }
+    .hero h1 { font-size: 1.65rem; }
+    .hero .sub { font-size: 0.92rem; }
+    .companion-box { padding: 10px 14px; gap: 10px; }
+    .chibi-avatar { width: 55px; height: 55px; }
+    .sat-that-stamp { width: 75px; height: 75px; top: 20px; right: 20px; }
+  }
+
+  /* Con trỏ kiếm cổ thời Trần */
+  body, button, a, .opt-btn, .match-item, .order-chip, .btn, .library-toggle-btn, .strategy-btn {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0,0 L3,10 L10,3 Z' fill='%23cccccc' stroke='%23333333' stroke-width='0.5'/%3E%3Cpath d='M3,10 L15,15 L10,3 Z' fill='%23aaaaaa'/%3E%3Cline x1='0' y1='0' x2='12' y2='12' stroke='white' stroke-width='0.8'/%3E%3Cpath d='M9,15 L15,9 L17,11 L11,17 Z' fill='%23D4AF37' stroke='%238B5A2B' stroke-width='0.5'/%3E%3Cpath d='M13,13 L22,22' stroke='%238B5A2B' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='22' r='2' fill='%23D4AF37'/%3E%3C/svg%3E") 0 0, auto !important;
+  }
+
+  /* Hình nền Hịch Tướng Sĩ thư pháp chữ Hán cổ chìm */
+  .bg-calligraphy {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Ctext x='50' y='30' font-family='Georgia, serif' font-size='20' fill='%238C1D26' opacity='0.025' writing-mode='vertical-rl' text-orientation='upright'%3E%E4%BD%99%E5%B8%B8%E8%81%9E%E4%B9%8B%E7%B4%80%E4%BF%A1%E4%BB%A3%E5%B8%9D%E8%80%B8%E6%AD%BB%E6%96%BC%E7%81%AB%E7%94%B1%E5%9C%8B%E5%BF%98%E5%AE%B6%E7%82%BA%E5%B7%B1%E5%BF%98%E6%86%82%3C/text%3E%3Ctext x='150' y='80' font-family='Georgia, serif' font-size='20' fill='%238C1D26' opacity='0.025' writing-mode='vertical-rl' text-orientation='upright'%3E%E7%94%B3%E5%8C%85%E8%83%A5%E6%B3%A3%E7%A7%A6%E5%BA%AD%E8%80%8C%E4%B8%83%E6%97%A5%E4%B8%8D%E9%A3%9F%E8%B1%AB%E8%AE%93%E5%90%9E%E7%82%AD%E4%BB%A5%E5%A0%B1%3C/text%3E%3Ctext x='250' y='40' font-family='Georgia, serif' font-size='20' fill='%238C1D26' opacity='0.025' writing-mode='vertical-rl' text-orientation='upright'%3E%E6%AE%BA%E9%9F%83%E6%AE%BA%E9%9F%83%E7%B2%95%E7%B1%95%E6%96%B7%E8%87%82%E8%80%8C%E5%9C%8B%E9%9B%A3%E4%BB%A5%E8%B5%B7%E9%A2%A8%E9%9B%B2%E4%B9%8B%E6%B0%A3%3C/text%3E%3Ctext x='350' y='60' font-family='Georgia, serif' font-size='20' fill='%238C1D26' opacity='0.025' writing-mode='vertical-rl' text-orientation='upright'%3E%E5%85%B5%E6%9B%B8%E8%A6%81%E7%95%A5%E7%99%BE%E6%85%8B%E6%A9%8A%E7%80%BE%E5%A4%A7%E8%B6%8A%E5%B8%9D%E5%9C%8B%E8%90%AC%E5%8F%A4%E9%95%B7%E5%AD%98%E5%B1%B1%E6%B2%B3%E7%A4%BE%E7%A8%B9%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* Viền răng cưa Trống Đồng Đông Sơn quanh tấm thư tịch */
+  .card-border-motif {
+    position: absolute;
+    inset: 8px;
+    border: 1.5px solid rgba(212, 175, 55, 0.4);
+    pointer-events: none;
+    z-index: 0;
+    background-image: 
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 8 L8 0 L16 8' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3C/svg%3E"), /* top */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 0 L8 8 L16 0' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3C/svg%3E"), /* bottom */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='16' viewBox='0 0 8 16'%3E%3Cpath d='M8 0 L0 8 L8 16' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3C/svg%3E"), /* left */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='16' viewBox='0 0 8 16'%3E%3Cpath d='M0 0 L8 8 L0 16' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3C/svg%3E"); /* right */
+    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    background-position: top center, bottom center, left center, right center;
+    background-size: 16px 8px, 16px 8px, 8px 16px, 8px 16px;
+    opacity: 0.8;
+  }
+
+  /* Hiệu ứng Sóng nước lan tỏa ngọc bích khi click chuột */
+  .click-ripple {
+    position: fixed;
+    border: 2px solid var(--water-light);
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    animation: rippleAnim 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    opacity: 0.85;
+  }
+  @keyframes rippleAnim {
+    0% { width: 8px; height: 8px; opacity: 0.85; border-color: var(--water-light); }
+    50% { border-color: var(--gold-royal); }
+    100% { width: 140px; height: 140px; opacity: 0; border-width: 0.5px; }
+  }
+
+  /* Hệ thống chỉ số Hào Khí Đông A rực lửa */
+  .morale-label {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--primary-red-dark);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.5px;
+  }
+  .morale-track {
+    flex-grow: 1;
+    height: 15px;
+    background: #E5CFA0;
+    border: 1.5px solid var(--gold-dark);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 12px;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
+  }
+  .morale-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #D4AF37, #C23B45, #E50000);
+    width: 50%;
+    transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    border-radius: 6px 0 0 6px;
+    box-shadow: 0 0 10px rgba(229,0,0,0.55);
+  }
+  .morale-flame {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 14px;
+    background: #FF8C00;
+    filter: blur(2.5px);
+    animation: flicker 0.12s ease-in-out infinite alternate;
+  }
+  @keyframes flicker {
+    0% { opacity: 0.65; transform: scaleX(1); }
+    100% { opacity: 1; transform: scaleX(1.4); }
+  }
+  .morale-value {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: var(--primary-red);
+    min-width: 38px;
+    text-align: right;
+  }
+
+  /* Trạng thái Quyết chiến rực rỡ vàng kim */
+  .morale-boost-active {
+    box-shadow: 0 0 25px rgba(212,175,55,0.65), var(--shadow-main) !important;
+    border-color: #FFA500 !important;
+  }
+
+  /* Nút Binh Thư Các nổi đung đưa nhẹ */
+  .library-toggle-btn {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--gold-royal), var(--gold-dark));
+    border: 2px solid var(--primary-red-dark);
+    color: #3e2603;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+    animation: swayBanner 5s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  .library-toggle-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(170, 130, 10, 0.4);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-royal));
+  }
+
+  /* Giao diện Binh Thư Các cuộn sách Overlay */
+  .library-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 17, 13, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    animation: fadeIn 0.35s ease;
+  }
+  .library-scroll {
+    width: 100%;
+    max-width: 820px;
+    max-height: 88vh;
+    background: 
+      linear-gradient(to right, rgba(140, 29, 38, 0.03) 0%, transparent 6%, transparent 94%, rgba(140, 29, 38, 0.03) 100%),
+      radial-gradient(ellipse at 50% 50%, #FFFDF7 0%, var(--paper-bg-dark) 100%);
+    border: 4px double var(--gold-royal);
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.5), 0 0 0 6px var(--primary-red-dark);
+    padding: 28px;
+    position: relative;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    animation: scrollOpen 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+  .library-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--primary-red);
+    border: 1px solid var(--primary-red-dark);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-weight: bold;
+    z-index: 10;
+  }
+  .library-close-btn:hover {
+    background: var(--primary-red-light);
+    transform: scale(1.1) rotate(90deg);
+  }
+  .library-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--gold-royal);
+    margin-bottom: 20px;
+    gap: 8px;
+  }
+  .library-tab {
+    padding: 10px 18px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1.5px solid var(--gold-royal);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .library-tab:hover {
+    background: rgba(212, 175, 55, 0.2);
+  }
+  .library-tab.active {
+    background: var(--primary-red-dark);
+    color: var(--gold-light);
+    border-color: var(--primary-red-dark);
+  }
+
+  /* Đồ họa bản đồ Bạch Đằng tương tác */
+  .interactive-map-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .map-pulse {
+    animation: mapPulseAnim 2s infinite;
+    transform-origin: center;
+  }
+  @keyframes mapPulseAnim {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.8; filter: drop-shadow(0 0 5px var(--gold-royal)); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Kế Sách Quân Sư Buttons */
+  .strategy-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .strategy-btn {
+    flex: 1;
+    background: linear-gradient(180deg, #FBF7EB, #F3E4C1);
+    border: 1.5px solid var(--gold-royal);
+    border-radius: 10px;
+    color: var(--ink-dark);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.76rem;
+    padding: 10px 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .strategy-btn:hover:not(:disabled) {
+    background: var(--gold-royal);
+    border-color: var(--gold-dark);
+    color: #3e2603;
+    transform: translateY(-2.5px);
+    box-shadow: 0 6px 12px rgba(170, 130, 10, 0.25);
+  }
+  .strategy-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    border-color: var(--paper-line);
+    box-shadow: none;
+    transform: none;
+  }
+  .strategy-btn.active {
+    background: var(--primary-red);
+    color: white;
+    border-color: var(--primary-red-dark);
+    box-shadow: 0 0 12px rgba(140, 29, 38, 0.5);
+  }
+
+  /* Giao diện Dàn Trận & Canvas */
+  .battle-wrap {
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+  }
+  .btn-tool {
+    background: linear-gradient(180deg, #FBF7EB, #F3E4C1);
+    border: 2px solid var(--gold-royal);
+    border-radius: 8px;
+    color: var(--ink-dark);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-tool:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(170, 130, 10, 0.25);
+  }
+  .btn-tool.active {
+    background: var(--primary-red);
+    color: white;
+    border-color: var(--primary-red-dark);
+    box-shadow: 0 0 10px rgba(140, 29, 38, 0.4);
+  }
+  .btn-tool:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  /* Trưng bày Ấn chương Chiến tích */
+  .achievements-gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .medal-stamp {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    background: #e6cb95;
+    border: 2px solid var(--gold-dark);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    transition: all 0.3s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    filter: grayscale(1) opacity(0.4);
+  }
+  .medal-stamp.unlocked {
+    filter: none;
+    background: radial-gradient(circle, #FFF2CC 0%, #D4AF37 100%);
+    border-color: var(--primary-red-dark);
+    box-shadow: 0 4px 12px rgba(212,175,55,0.45), 0 0 0 3px #FDF6E2;
+    animation: pulseStamp 3s infinite alternate;
+  }
+  @keyframes pulseStamp {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); box-shadow: 0 6px 18px rgba(212,175,55,0.6), 0 0 0 3px #FDF6E2; }
+  }
+  .medal-stamp .medal-emoji {
+    font-size: 1.4rem;
+  }
+  .medal-stamp .medal-title-abbr {
+    font-size: 0.45rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: var(--primary-red-dark);
+    margin-top: -2px;
+    text-align: center;
+  }
+  .tooltip-text {
+    visibility: hidden;
+    width: 180px;
+    background-color: #2F251C;
+    color: #FDF6E2;
+    text-align: center;
+    border-radius: 6px;
+    padding: 6px;
+    position: absolute;
+    z-index: 100;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    border: 1px solid var(--gold-royal);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .medal-stamp:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+<!-- Nhạc nền chính của game -->
+<audio id="bgMusic" loop src="H%C3%A0o%20Kh%C3%AD%20Vi%E1%BB%87t%20Nam%20Karaoke%20Tone%20Nam%20A%23m%20%28%20Beat%20Ph%E1%BB%91i%20Chuy%C3%Aan%20Nghi%E1%BB%87p%20%29%20Tr%E1%BB%8Dng%20Hi%E1%BA%BFu%20%5BPar5tw3a3lE%5D.mp3"></audio>
+
+<!-- Hình nền Hịch Tướng Sĩ chữ Hán cổ chìm -->
+<div class="bg-calligraphy"></div>
+
+<!-- Trống đồng Đông Sơn - Họa tiết chuẩn lịch sử (inline SVG) -->
+<div class="bg-dongson-drum left-drum">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="700" height="700">
+    <defs>
+      <radialGradient id="drumBg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#8B6914" stop-opacity="0.0"/>
+      </radialGradient>
+    </defs>
+    <!-- Nền tròn mờ -->
+    <circle cx="200" cy="200" r="196" fill="url(#drumBg)" stroke="#D4AF37" stroke-width="2.5"/>
+    <!-- Vành 1 ngoài cùng -->
+    <circle cx="200" cy="200" r="192" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+    <!-- Vành 2 - zích zắc -->
+    <circle cx="200" cy="200" r="178" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6,3"/>
+    <!-- Vành 3 - chim Lạc hồng (12 con bay theo vòng tròn) -->
+    <g stroke="#D4AF37" fill="#D4AF37">
+      <!-- 12 chim lạc cách nhau 30 độ -->
+      <g transform="translate(200,200) rotate(0) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(30) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(60) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(90) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(120) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(150) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(180) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(210) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(240) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(270) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(300) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+      <g transform="translate(200,200) rotate(330) translate(0,-155)">
+        <path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z" fill="#D4AF37"/>
+        <path d="M9,-2 L15,-1 L9,2" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      </g>
+    </g>
+    <!-- Vành 4 - đường viền chim lạc -->
+    <circle cx="200" cy="200" r="135" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+    <!-- Vành 5 - hươu nai (8 con) -->
+    <g fill="#D4AF37">
+      <g transform="translate(200,200) rotate(0) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11"/>
+        <ellipse cx="4" cy="2" rx="2" ry="1.5"/>
+      </g>
+      <g transform="translate(200,200) rotate(45) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11"/>
+      </g>
+      <g transform="translate(200,200) rotate(90) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8"/>
+      </g>
+      <g transform="translate(200,200) rotate(135) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11"/>
+      </g>
+      <g transform="translate(200,200) rotate(180) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8"/>
+      </g>
+      <g transform="translate(200,200) rotate(225) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11"/>
+      </g>
+      <g transform="translate(200,200) rotate(270) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8"/>
+      </g>
+      <g transform="translate(200,200) rotate(315) translate(0,-110)">
+        <ellipse cx="0" cy="0" rx="6" ry="4"/>
+        <path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11"/>
+      </g>
+    </g>
+    <!-- Vành 6 giữa -->
+    <circle cx="200" cy="200" r="88" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="82" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="4,3"/>
+    <!-- Vành chiến binh (6 người cách 60 độ) -->
+    <g fill="none" stroke="#D4AF37" stroke-width="1">
+      <g transform="translate(200,200) rotate(0) translate(0,-64)">
+        <circle cx="0" cy="-5" r="3"/>
+        <path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/>
+        <path d="M-6,-2 L-2,-5 M6,-2 L2,-5"/>
+      </g>
+      <g transform="translate(200,200) rotate(60) translate(0,-64)">
+        <circle cx="0" cy="-5" r="3"/>
+        <path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/>
+      </g>
+      <g transform="translate(200,200) rotate(120) translate(0,-64)">
+        <circle cx="0" cy="-5" r="3"/>
+        <path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/>
+        <path d="M-6,-2 L-2,-5 M6,-2 L2,-5"/>
+      </g>
+      <g transform="translate(200,200) rotate(180) translate(0,-64)">
+        <circle cx="0" cy="-5" r="3"/>
+        <path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/>
+      </g>
+      <g transform="translate(200,200) rotate(240) translate(0,-64)">
+        <circle cx="0" cy="-5" r="3"/>
+        <path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/>
+        <path d="M-6,-2 L-2,-5 M6,-2 L2,-5"/>
+      </g>
+      <g transform="translate(200,200) rotate(300) translate(0,-64)">
+        <circle cx="0" cy="-5" r="3"/>
+        <path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/>
+      </g>
+    </g>
+    <!-- Vòng trong -->
+    <circle cx="200" cy="200" r="40" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="34" fill="none" stroke="#D4AF37" stroke-width="0.6"/>
+    <!-- TÂM SAO 14 CÁNH (đặc trưng trống Đông Sơn) -->
+    <g transform="translate(200,200)">
+      <!-- 14 cánh sao đều nhau cách 25.7 độ -->
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(0)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(25.7)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(51.4)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(77.1)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(102.9)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(128.6)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(154.3)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(180)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(205.7)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(231.4)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(257.1)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(282.9)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(308.6)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(334.3)"/>
+      <circle cx="0" cy="0" r="8" fill="#D4AF37"/>
+      <circle cx="0" cy="0" r="5" fill="#8B6914"/>
+    </g>
+  </svg>
+</div>
+
+<div class="bg-dongson-drum right-drum">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="700" height="700">
+    <defs>
+      <radialGradient id="drumBg2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#8B6914" stop-opacity="0.0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="200" cy="200" r="196" fill="url(#drumBg2)" stroke="#D4AF37" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="192" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="178" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6,3"/>
+    <g stroke="#D4AF37" fill="#D4AF37">
+      <g transform="translate(200,200) rotate(15) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(45) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(75) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(105) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(135) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(165) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(195) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(225) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(255) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(285) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(315) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+      <g transform="translate(200,200) rotate(345) translate(0,-155)"><path d="M0,-7 C3,-7 7,-5 9,-2 C6,-3 3,-3 1,-1 C3,1 3,3 1,5 C-1,3 -1,1 -3,-1 C-5,1 -7,0 -8,-2 C-6,-4 -3,-6 0,-7Z"/><path d="M9,-2 L15,-1 L9,2" fill="none" stroke-width="0.8"/></g>
+    </g>
+    <circle cx="200" cy="200" r="135" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+    <g fill="#D4AF37">
+      <g transform="translate(200,200) rotate(22.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+      <g transform="translate(200,200) rotate(67.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+      <g transform="translate(200,200) rotate(112.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+      <g transform="translate(200,200) rotate(157.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+      <g transform="translate(200,200) rotate(202.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+      <g transform="translate(200,200) rotate(247.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+      <g transform="translate(200,200) rotate(292.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8 M-1,-8 L-3,-11 M1,-8 L3,-11" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+      <g transform="translate(200,200) rotate(337.5) translate(0,-110)"><ellipse cx="0" cy="0" rx="6" ry="4"/><path d="M-2,-4 L-1,-8 M2,-4 L1,-8" stroke="#D4AF37" stroke-width="0.8" fill="none"/></g>
+    </g>
+    <circle cx="200" cy="200" r="88" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="82" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="4,3"/>
+    <g fill="none" stroke="#D4AF37" stroke-width="1">
+      <g transform="translate(200,200) rotate(30) translate(0,-64)"><circle cx="0" cy="-5" r="3" fill="#D4AF37"/><path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/><path d="M-6,-2 L-2,-5 M6,-2 L2,-5"/></g>
+      <g transform="translate(200,200) rotate(90) translate(0,-64)"><circle cx="0" cy="-5" r="3" fill="#D4AF37"/><path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/></g>
+      <g transform="translate(200,200) rotate(150) translate(0,-64)"><circle cx="0" cy="-5" r="3" fill="#D4AF37"/><path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/><path d="M-6,-2 L-2,-5 M6,-2 L2,-5"/></g>
+      <g transform="translate(200,200) rotate(210) translate(0,-64)"><circle cx="0" cy="-5" r="3" fill="#D4AF37"/><path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/></g>
+      <g transform="translate(200,200) rotate(270) translate(0,-64)"><circle cx="0" cy="-5" r="3" fill="#D4AF37"/><path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/><path d="M-6,-2 L-2,-5 M6,-2 L2,-5"/></g>
+      <g transform="translate(200,200) rotate(330) translate(0,-64)"><circle cx="0" cy="-5" r="3" fill="#D4AF37"/><path d="M0,-2 L0,8 M-4,0 L4,0 M0,8 L-3,16 M0,8 L3,16"/></g>
+    </g>
+    <circle cx="200" cy="200" r="40" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="34" fill="none" stroke="#D4AF37" stroke-width="0.6"/>
+    <g transform="translate(200,200)">
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(0)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(25.7)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(51.4)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(77.1)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(102.9)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(128.6)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(154.3)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(180)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(205.7)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(231.4)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(257.1)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(282.9)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(308.6)"/>
+      <path d="M0,0 L6,-28 L0,-14 L-6,-28 Z" fill="#D4AF37" transform="rotate(334.3)"/>
+      <circle cx="0" cy="0" r="8" fill="#D4AF37"/>
+      <circle cx="0" cy="0" r="5" fill="#8B6914"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Viền sóng nước Thủy Ba chạy dưới đáy -->
+<div class="bg-thuy-ba"></div>
+
+<!-- Đám mây 3D CSS thật - 5 đám tản mạn quanh màn hình -->
+<svg class="cloud-3d cloud-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90">
+  <defs>
+    <radialGradient id="cg1a" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FDF6E0"/><stop offset="60%" stop-color="#F0D88A"/><stop offset="100%" stop-color="#C8A826" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cg1b" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF8E7"/><stop offset="100%" stop-color="#D4AF37" stop-opacity="0.1"/></radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <!-- Bóng đổ -->
+  <ellipse cx="128" cy="78" rx="100" ry="12" fill="#AA820A" opacity="0.18" filter="url(#blur1)"/>
+  <!-- Thân mây chính -->
+  <ellipse cx="128" cy="52" rx="110" ry="32" fill="url(#cg1a)" opacity="0.9"/>
+  <ellipse cx="80" cy="48" rx="60" ry="38" fill="url(#cg1b)" opacity="0.85"/>
+  <ellipse cx="168" cy="50" rx="55" ry="34" fill="url(#cg1b)" opacity="0.8"/>
+  <ellipse cx="128" cy="38" rx="70" ry="30" fill="#FDF8EC" opacity="0.7"/>
+  <!-- Đỉnh bồng bềnh -->
+  <ellipse cx="90" cy="30" rx="38" ry="26" fill="#FEF9EE" opacity="0.75"/>
+  <ellipse cx="155" cy="28" rx="32" ry="22" fill="#FEF9EE" opacity="0.7"/>
+  <ellipse cx="120" cy="18" rx="28" ry="20" fill="#FFFDF8" opacity="0.8"/>
+  <!-- Chi tiết họa tiết vàng -->
+  <path d="M70,55 Q90,45 110,55 Q130,45 150,55 Q170,45 190,55" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.5"/>
+  <path d="M85,62 Q100,54 115,62 Q130,54 145,62 Q160,54 175,62" fill="none" stroke="#AA820A" stroke-width="0.6" opacity="0.4"/>
+</svg>
+
+<svg class="cloud-3d cloud-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 70">
+  <defs>
+    <radialGradient id="cg2a" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FDF6E0"/><stop offset="60%" stop-color="#F0D88A"/><stop offset="100%" stop-color="#C8A826" stop-opacity="0"/></radialGradient>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>
+  <ellipse cx="100" cy="62" rx="80" ry="8" fill="#AA820A" opacity="0.15" filter="url(#blur2)"/>
+  <ellipse cx="100" cy="42" rx="88" ry="26" fill="url(#cg2a)" opacity="0.85"/>
+  <ellipse cx="65" cy="38" rx="48" ry="30" fill="#FEF9EE" opacity="0.8"/>
+  <ellipse cx="135" cy="40" rx="44" ry="27" fill="#FEF9EE" opacity="0.75"/>
+  <ellipse cx="100" cy="28" rx="52" ry="24" fill="#FFFDF8" opacity="0.7"/>
+  <ellipse cx="78" cy="22" rx="28" ry="20" fill="#FFFDF8" opacity="0.72"/>
+  <ellipse cx="122" cy="20" rx="24" ry="18" fill="#FFFDF8" opacity="0.68"/>
+  <path d="M55,48 Q75,40 95,48 Q115,40 135,48 Q150,40 165,48" fill="none" stroke="#D4AF37" stroke-width="0.7" opacity="0.45"/>
+</svg>
+
+<svg class="cloud-3d cloud-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 55">
+  <defs>
+    <radialGradient id="cg3a" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FDF6E0"/><stop offset="70%" stop-color="#EAD07A"/><stop offset="100%" stop-color="#C8A826" stop-opacity="0"/></radialGradient>
+    <filter id="blur3"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <ellipse cx="75" cy="48" rx="58" ry="7" fill="#AA820A" opacity="0.12" filter="url(#blur3)"/>
+  <ellipse cx="75" cy="34" rx="66" ry="20" fill="url(#cg3a)" opacity="0.82"/>
+  <ellipse cx="50" cy="30" rx="36" ry="24" fill="#FEF9EE" opacity="0.78"/>
+  <ellipse cx="100" cy="32" rx="33" ry="21" fill="#FEF9EE" opacity="0.72"/>
+  <ellipse cx="75" cy="20" rx="38" ry="18" fill="#FFFDF8" opacity="0.7"/>
+  <ellipse cx="60" cy="14" rx="20" ry="15" fill="#FFFDF8" opacity="0.7"/>
+  <path d="M38,38 Q55,30 72,38 Q89,30 106,38" fill="none" stroke="#D4AF37" stroke-width="0.65" opacity="0.4"/>
+</svg>
+
+<svg class="cloud-3d cloud-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 65">
+  <defs>
+    <radialGradient id="cg4a" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FDF6E0"/><stop offset="60%" stop-color="#F0D88A"/><stop offset="100%" stop-color="#C8A826" stop-opacity="0"/></radialGradient>
+    <filter id="blur4"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>
+  <ellipse cx="90" cy="57" rx="74" ry="8" fill="#AA820A" opacity="0.13" filter="url(#blur4)"/>
+  <ellipse cx="90" cy="40" rx="80" ry="23" fill="url(#cg4a)" opacity="0.84"/>
+  <ellipse cx="58" cy="36" rx="44" ry="28" fill="#FEF9EE" opacity="0.78"/>
+  <ellipse cx="122" cy="38" rx="40" ry="25" fill="#FEF9EE" opacity="0.73"/>
+  <ellipse cx="90" cy="25" rx="50" ry="22" fill="#FFFDF8" opacity="0.7"/>
+  <ellipse cx="72" cy="18" rx="24" ry="17" fill="#FFFDF8" opacity="0.7"/>
+  <ellipse cx="112" cy="16" rx="20" ry="16" fill="#FFFDF8" opacity="0.65"/>
+  <path d="M48,44 Q68,36 88,44 Q108,36 128,44" fill="none" stroke="#D4AF37" stroke-width="0.7" opacity="0.42"/>
+</svg>
+
+<svg class="cloud-3d cloud-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 48">
+  <defs>
+    <radialGradient id="cg5a" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FDF6E0"/><stop offset="70%" stop-color="#EAD07A"/><stop offset="100%" stop-color="#C8A826" stop-opacity="0"/></radialGradient>
+    <filter id="blur5"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <ellipse cx="65" cy="42" rx="52" ry="6" fill="#AA820A" opacity="0.1" filter="url(#blur5)"/>
+  <ellipse cx="65" cy="30" rx="58" ry="18" fill="url(#cg5a)" opacity="0.8"/>
+  <ellipse cx="42" cy="26" rx="32" ry="22" fill="#FEF9EE" opacity="0.76"/>
+  <ellipse cx="88" cy="28" rx="28" ry="19" fill="#FEF9EE" opacity="0.7"/>
+  <ellipse cx="65" cy="17" rx="34" ry="15" fill="#FFFDF8" opacity="0.7"/>
+  <ellipse cx="52" cy="11" rx="16" ry="12" fill="#FFFDF8" opacity="0.68"/>
+  <path d="M32,33 Q48,26 65,33 Q82,26 98,33" fill="none" stroke="#D4AF37" stroke-width="0.6" opacity="0.38"/>
+</svg>
+
+<!-- Hai câu đối liễn treo hai bên desktop -->
+<div class="scroll-banner banner-left">
+  <div class="scroll-wood top"></div>
+  <div class="scroll-body">PHÁ CƯỜNG ĐỊCH</div>
+  <div class="scroll-wood bottom"></div>
+  <div class="scroll-tassel"></div>
+</div>
+<div class="scroll-banner banner-right">
+  <div class="scroll-wood top"></div>
+  <div class="scroll-body">BÁO HOÀNG ÂN</div>
+  <div class="scroll-wood bottom"></div>
+  <div class="scroll-tassel"></div>
+</div>
+
+<!-- Lớp pháo hoa lấp lánh chiến thắng -->
+<div id="confetti-layer"></div>
+
+<!-- Nhạc nền game -->
+<audio id="bgMusic" src="Hào Khí Việt Nam Karaoke Tone Nam A#m ( Beat Phối Chuyên Nghiệp ) Trọng Hiếu [Par5tw3a3lE].mp3" loop></audio>
+
+<!-- Nút bật/tắt âm thanh -->
+<button class="mute-toggle-btn" id="muteBtn" onclick="toggleMute()">🔊 Âm thanh</button>
+
+<!-- Nút Binh Thư Các nổi đung đưa -->
+<button class="library-toggle-btn" id="libToggleBtn" onclick="openLibrary()">📜 Binh Thư Các</button>
+
+<div id="app"></div>
+
+<script>
+/* ============ DATA (Bổ sung câu chuyện lịch sử cho từng câu hỏi) ============ */
+const QUESTIONS = [
+  { type:'mc', q:'Quân Mông Cổ xâm lược Đại Việt lần thứ nhất vào năm nào?',
+    options:['Năm 1226','Năm 1258','Năm 1285','Năm 1288'], correct:1,
+    story:'Vào tháng 1 năm 1258, ngự phụ Ngột Lương Hợp Thai dẫn quân Mông Cổ hung hãn tràn vào bờ cõi nước ta. Đây là chương mở đầu cho trang sử kháng chiến chống xâm lược chói lọi của vương triều Trần.' },
+
+  { type:'mc', q:'Ai là vị vua lãnh đạo quân dân Đại Việt trong cuộc kháng chiến chống quân Mông Cổ lần thứ nhất (1258)?',
+    options:['Trần Thái Tông','Trần Thánh Tông','Trần Nhân Tông','Trần Anh Tông'], correct:0,
+    story:'Vua Trần Thái Tông cùng Thái tử Trần Hoàng trực tiếp ngự thuyền rồng đốc chiến. Sự kiên định, dũng mãnh của vua khi dẫn quân đánh úp trận Đông Bộ Đầu đã đập tan nhuệ khí giặc Mông Cổ.' },
+
+  { type:'match', q:'Nối tên nhân vật lịch sử với vai trò / dấu ấn nổi bật của họ:',
+    pairs:[
+      {left:'Trần Hưng Đạo', right:'Viết Hịch tướng sĩ, làm Quốc công Tiết chế'},
+      {left:'Trần Quốc Toản', right:"Thêu lá cờ sáu chữ vàng 'Phá cường địch, báo hoàng ân'"},
+      {left:'Trần Bình Trọng', right:"Nói câu 'Ta thà làm quỷ nước Nam...'"},
+      {left:'Yết Kiêu, Dã Tượng', right:'Gia nô trung thành, giỏi bơi lội của Trần Hưng Đạo'},
+    ],
+    story:'Hào khí Đông A được hội tụ bởi những tấm gương kiệt xuất: từ dòng dõi tôn thất cho đến những người gia nô trung dũng, tất cả một lòng quyết tử cho Tổ quốc quyết sinh.' },
+
+  { type:'mc', q:'Hội nghị Diên Hồng (năm 1284) được vua Trần triệu tập nhằm mục đích gì?',
+    options:['Hỏi ý kiến các bô lão trong cả nước nên đánh hay hòa với quân Nguyên','Bàn việc dời đô về Thanh Hóa','Phong tước cho các tướng lĩnh có công','Tổ chức thi cử chọn nhân tài'], correct:0,
+    story:'Hội nghị Diên Hồng là biểu tượng rực rỡ của lòng yêu nước và ý chí đoàn kết toàn dân. Khi vua Trần Nhân Tông hỏi các bô lão nên hòa hay đánh, tiếng hô "ĐÁNH!" đồng thanh vang lên làm rung chuyển cả cung điện.' },
+
+  { type:'order', q:'Sắp xếp theo đúng thứ tự thời gian ba lần kháng chiến chống quân Mông - Nguyên của nhà Trần:',
+    items:['Kháng chiến lần thứ nhất (1258)','Kháng chiến lần thứ hai (1285)','Kháng chiến lần thứ ba (1287 - 1288)'],
+    story:'Ba cuộc kháng chiến vĩ đại kéo dài 30 năm (1258 - 1288) đã thử thách cực đại bản lĩnh Đại Việt, tạo nên một chương sử tự hào lưu danh thiên cổ.' },
+
+  { type:'mc', q:'Trận đánh nào là chiến thắng quyết định, kết thúc thắng lợi cuộc kháng chiến chống quân Nguyên lần thứ ba (1288)?',
+    options:['Trận Đông Bộ Đầu','Trận Chương Dương','Trận Bạch Đằng','Trận Tây Kết'], correct:2,
+    story:'Trận đại thắng Bạch Đằng năm 1288 tiêu diệt toàn bộ thủy quân xâm lược Nguyên Mông, bắt sống các tướng giặc như Ô Mã Nhi, Phàn Tiếp, vĩnh viễn xóa bỏ dã tâm xâm lăng của phương Bắc.' },
+
+  { type:'open', q:'Ai là người giữ chức Quốc công Tiết chế, tổng chỉ huy quân đội Đại Việt trong hai cuộc kháng chiến chống quân Nguyên lần thứ hai và thứ ba?',
+    accept:['tran hung dao','tran quoc tuan','hung dao vuong','hung dao dai vuong'],
+    hint:'Gợi ý: Ông cũng là tác giả của Hịch tướng sĩ.',
+    story:'Hưng Đạo Đại Vương Trần Quốc Tuấn là nhà quân sự kiệt xuất, nhà tư tưởng quân sự lỗi lạc của dân tộc. Sau khi tạ thế, ông được nhân dân tôn kính lập đền thờ phụng như Đức Thánh Trần.' },
+
+  { type:'mc', q:'Trong cuộc kháng chiến lần thứ hai (1285), nhà Trần đã dùng kế sách nào khiến quân giặc thiếu lương thực, mệt mỏi?',
+    options:['Vườn không nhà trống','Đánh nhanh thắng nhanh','Công thành phá lũy','Liên minh với Chiêm Thành'], correct:0,
+    story:'Chiến thuật "Vườn không nhà trống" là một nghệ thuật quân sự độc đáo dựa vào lòng dân. Bằng cách sơ tán triệt để, cất giấu lương thực, quân dân ta đã đẩy đạo quân viễn chinh Nguyên Mông vào cảnh đói khát, kiệt quệ tự nhiên.' },
+
+  { type:'match', q:'Nối tên trận đánh với sự kiện / kết quả gắn liền:',
+    pairs:[
+      {left:'Đông Bộ Đầu', right:'Thắng lợi kết thúc kháng chiến chống Mông Cổ lần 1 (1258)'},
+      {left:'Tây Kết - Hàm Tử - Chương Dương', right:'Giải phóng kinh thành Thăng Long năm 1285'},
+      {left:'Vân Đồn', right:'Trần Khánh Dư đánh chìm đoàn thuyền lương của giặc'},
+      {left:'Bạch Đằng', right:'Đại thắng, bắt sống Ô Mã Nhi, kết thúc kháng chiến lần 3 (1288)'},
+    ],
+    story:'Mỗi chiến trường là một thiên sử ca hào hùng, ghi dấu sự chuyển mình từ thế phòng ngự sang tổng phản công chiến lược xuất chúng của quân đội nhà Trần.' },
+
+  { type:'mc', q:'Ai là vị tướng chỉ huy trận đánh tiêu diệt đoàn thuyền lương của quân Nguyên tại Vân Đồn?',
+    options:['Trần Khánh Dư','Trần Nhật Duật','Trần Quang Khải','Phạm Ngũ Lão'], correct:0,
+    story:'Nhận định rõ đoàn thuyền lương của Trương Văn Hổ là bầu sữa nuôi sống toàn quân giặc, Trần Khánh Dư chỉ huy quân phục kích đánh chìm toàn bộ ở Vân Đồn, giáng đòn chí mạng quyết định cục diện lần 3.' },
+
+  { type:'order', q:'Sắp xếp đúng diễn biến chính của trận Bạch Đằng năm 1288:',
+    items:[
+      'Quân ta đóng cọc gỗ đầu nhọn bịt sắt dưới lòng sông Bạch Đằng',
+      'Nhử thuyền giặc vào bãi cọc lúc nước triều lên',
+      'Chờ nước triều rút, quân ta đổ ra đánh quyết liệt',
+      'Thuyền giặc va cọc vỡ đắm, Ô Mã Nhi bị bắt sống'
+    ],
+    story:'Trận địa cọc Bạch Đằng năm 1288 kế thừa sáng tạo trận đánh của Ngô Quyền năm 938, kết hợp hoàn hảo giữa địa hình hiểm trở và quy luật tự nhiên.' },
+
+  { type:'mc', q:"Bài 'Hịch tướng sĩ' do ai soạn thảo nhằm khích lệ tinh thần chiến đấu của tướng sĩ?",
+    options:['Trần Hưng Đạo','Trần Quang Khải','Trương Hán Siêu','Nguyễn Trãi'], correct:0,
+    story:"'Hịch tướng sĩ' là áng hùng văn bất hủ lay động hàng triệu trái tim. Lời hịch thống thiết thúc giục lòng tự tôn dân tộc, truyền lửa để binh sĩ xăm lên cánh tay hai chữ 'Sát Thát' (Giết giặc Mông Cổ)." },
+
+  { type:'open', q:"Sáu chữ vàng 'Phá cường địch, báo hoàng ân' được thêu trên lá cờ của thiếu niên anh hùng nào?",
+    accept:['tran quoc toan'], hint:'Gợi ý: Cậu bé bóp nát quả cam vì chưa được dự bàn việc nước.',
+    story:'Hoài Văn Hầu Trần Quốc Toản mới 15 tuổi, vì nhỏ tuổi không được dự hội nghị Bình Than nên căm phẫn bóp nát quả cam lúc nào không hay. Chàng thiếu niên sau đó tự chiêu mộ hàng ngàn binh sĩ dưới lá cờ 6 chữ vàng xông pha trận mạc.' },
+
+  { type:'mc', q:'Đâu là nguyên nhân quan trọng nhất giúp Đại Việt ba lần đánh thắng đế quốc Mông - Nguyên hùng mạnh bậc nhất thế giới lúc bấy giờ?',
+    options:['Tinh thần đoàn kết toàn dân và đường lối chiến lược, chiến thuật đúng đắn, sáng tạo của nhà Trần','Quân Mông - Nguyên chủ động rút lui vì nhớ nhà','Đại Việt có vũ khí hiện đại hơn quân Mông - Nguyên','Nhà Trần cầu viện được sự giúp đỡ của các nước láng giềng'], correct:0,
+    story:'Nhưng Hưng Đạo Vương từng đúc kết: "Vua tôi đồng lòng, anh em hòa thuận, cả nước chung sức" chính là gốc rễ tạo nên sức mạnh vô song đánh thắng mọi kẻ thù.' },
+
+  { type:'match', q:'Nối địa danh với ý nghĩa lịch sử gắn liền:',
+    pairs:[
+      {left:'Sông Bạch Đằng', right:'Nơi ghi dấu chiến thắng lẫy lừng năm 1288'},
+      {left:'Thăng Long', right:'Kinh đô của Đại Việt thời Trần'},
+      {left:'Vạn Kiếp', right:'Căn cứ quân sự quan trọng của Trần Hưng Đạo'},
+      {left:'Bình Than', right:'Nơi vương hầu, tướng lĩnh họp bàn kế đánh giặc (1282)'},
+    ],
+    story:'Những địa danh lịch sử bất tử đã ghi dấu mồ hôi, trí tuệ và xương máu của ông cha ta trong các hội nghị quyết định vận mệnh quốc gia.' },
+
+  { type:'mc', q:'Ý nghĩa lịch sử to lớn nhất của ba lần kháng chiến chống quân xâm lược Mông - Nguyên là gì?',
+    options:['Đập tan tham vọng xâm lược, bảo vệ vững chắc nền độc lập của Đại Việt','Giúp nhà Trần mở rộng lãnh thổ ra nước ngoài','Chấm dứt hoàn toàn chiến tranh trong khu vực Đông Nam Á','Buộc nhà Nguyên phải thần phục Đại Việt'], correct:0,
+    story:'Chiến thắng vang dội không chỉ giữ vững giang sơn Đại Việt mà còn ngăn chặn vó ngựa chinh phạt tàn bạo của đế quốc Mông Cổ xuống các nước Đông Nam Á khác.' },
+
+  { type:'order', q:'Sắp xếp thứ tự các sự kiện chuẩn bị cho cuộc kháng chiến chống quân Nguyên lần thứ hai (1285):',
+    items:[
+      'Hội nghị Bình Than bàn kế đánh giặc (1282)',
+      'Trần Hưng Đạo soạn Hịch tướng sĩ khích lệ ba quân',
+      'Hội nghị Diên Hồng hỏi ý kiến các bô lão (1284)',
+      'Quân Nguyên ồ ạt tiến vào xâm lược Đại Việt (1285)'
+    ],
+    story:'Sự chuẩn bị chu đáo từ tổ chức chỉ huy quân sự (Bình Than) đến động viên lòng dân cả nước (Diên Hồng) đã đặt nền móng chắc chắn cho đại thắng vẻ vang.' },
+
+  { type:'open', q:"Câu nói nổi tiếng 'Ta thà làm quỷ nước Nam, chứ không thèm làm vương đất Bắc' là của vị tướng nào?",
+    accept:['tran binh trong'], hint:'Gợi ý: Ông hi sinh khi chặn giặc ở bãi Thiên Mạc.',
+    story:'Bị giặc bắt giữ và dụ dỗ dâng tước vương quy phục, Trần Bình Trọng dõng dạc hét lớn khẳng định khí tiết trung kiên của tướng lĩnh nước Nam trước khi thản nhiên nhận án chém.' },
+
+  { type:'mc', q:"Ai là tác giả của bộ binh thư nổi tiếng 'Binh thư yếu lược'?",
+    options:['Trần Hưng Đạo','Trần Quốc Toản','Trần Khánh Dư','Trần Nhật Duật'], correct:0,
+    story:"'Binh thư yếu lược' do Quốc công Tiết chế Trần Hưng Đạo soạn thảo để dạy binh pháp, rèn luyện tư duy quân sự linh hoạt và mưu lược đánh giặc cho tướng sĩ Đại Việt." },
+
+  { type:'open', q:'Theo em, bài học lớn nhất rút ra được từ ba lần kháng chiến chống quân Mông - Nguyên là gì? Hãy viết suy nghĩ của em.',
+    reflective:true,
+    story:'Ý kiến của em cực kỳ ý nghĩa! Sức mạnh của đất nước luôn nằm ở lòng dân. Kế thừa tình yêu quê hương, ý thức đoàn kết, sáng tạo chính là bài học muôn đời giúp dựng xây Việt Nam vững bền.' },
+];
+
+const TYPE_LABEL = { mc:'📝 Trắc nghiệm', match:'🔗 Nối kiến thức', order:'🔢 Sắp xếp thứ tự', open:'✍️ Câu hỏi mở' };
+
+const CORRECT_PHRASES = [
+  '🎉 Khá lắm! Sĩ tử có phong thái của bậc dũng tướng!',
+  '👏 Xuất sắc! Binh pháp này thật là chuẩn xác!',
+  '✅ Rất tốt! Sử sách sẽ ghi danh chí hướng này!',
+  '🏆 Thật đáng khen ngợi! Hào khí Đông A đang rực sáng!'
+];
+const WRONG_PHRASES = [
+  '💪 Binh gia khó tránh lúc bại, ta hãy suy ngẫm lại xem!',
+  '🤔 Giặc Nguyên tuy mạnh nhưng mưu lược chưa đúng, thử lại nào!',
+  '🔁 Lòng dũng cảm có thừa nhưng cần nghiên cứu kỹ sử thư hơn!',
+  '📖 Đọc kỹ lời răn trong Hịch Tướng Sĩ và thử sức lại nhé!'
+];
+
+const GENERAL_QUOTES = {
+  intro: 'Bình tĩnh suy xét, mưu trí xông trận! Sĩ tử đã sẵn sàng cùng ta lập chiến công lịch sử chưa?',
+  thinking: [
+    'Trận chiến đang diễn ra cam go. Hãy cân nhắc binh pháp thật kỹ lưỡng!',
+    'Hào khí Đông A cuồn cuộn chảy trong huyết quản, quyết không chùn bước!',
+    'Vua tôi đồng lòng, anh em hòa thuận, cả nước chung sức đánh tan giặc dữ!',
+    'Bãi cọc Bạch Đằng đang chờ đón đoàn chiến thuyền của quân xâm lược...'
+  ],
+  correct: [
+    'Đại thắng! Uy phong lẫm liệt, quân ta thừa thắng xông lên!',
+    'Ấn tín đã đóng, chiến công hiển hiển ghi danh sử sách!',
+    'Quân giặc đã khiếp sợ trước mưu lược thiên tài của nhà ngươi!',
+    'Sát Thát! Khí thế ba quân dâng cao như thác lũ đổ về sông!'
+  ],
+  wrong: [
+    'Đừng nản lòng! Vững chí khí thử lại, chiến thắng đang ở phía trước!',
+    'Chưa đúng rồi! Hãy cùng ta ôn lại sử thư để đánh bại mưu đồ của địch!',
+    'Một lần sẩy chân chưa làm mất đi hào khí của người Nam. Cố lên!'
+  ]
+};
+
+/* ============ STATE ============ */
+let idx = 0;
+let score = 0;
+let solved = new Array(QUESTIONS.length).fill(false);
+let audioCtx = null;
+let isMuted = false;
+
+// Trạng thái hệ thống Hào Khí và Kế sách
+let morale = 50;
+let isMoraleBoost = false;
+let strategies = {
+  shield: { available: true, active: false, label: "🛡️ Vườn Không Nhà Trống" },
+  half: { available: true, label: "🔥 Hỏa Công Vân Đồn" },
+  hint: { available: true, label: "⛵ Nhử Địch Bãi Cọc" }
+};
+
+// Hệ thống Ấn chương Chiến tích
+let achievements = {
+  satThatStamp: { unlocked: false, title: "Sát Thát Huyết Ấn", desc: "Hoàn thành game với Hào Khí Đông A đạt 100%", emoji: "🩸", abbr: "SÁT THÁT" },
+  dongAHero: { unlocked: false, title: "Đông A Hào Kiệt", desc: "Đạt từ 18 câu trả lời đúng trở lên", emoji: "👑", abbr: "ĐÔNG A" },
+  tactician: { unlocked: false, title: "Thần Cơ Diệu Toán", desc: "Sử dụng cả 3 kế sách trong trận chiến", emoji: "⚙️", abbr: "THẦN CƠ" },
+  guardian: { unlocked: false, title: "Thiết Vệ Đại Việt", desc: "Kích hoạt thành công Lá Chắn hóa giải đòn đánh của địch", emoji: "🛡️", abbr: "THIẾT VỆ" },
+  captureGeneral: { unlocked: false, title: "Vạn Cổ Danh Tướng", desc: "Bắt sống Ô Mã Nhi trong trận chiến Bạch Đằng", emoji: "🏆", abbr: "DANH TƯỚNG" }
+};
+
+function loadAchievements() {
+  try {
+    const saved = localStorage.getItem('baichan_achievements');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      for (let k in achievements) {
+        if (parsed[k]) achievements[k].unlocked = parsed[k].unlocked;
+      }
+    }
+  } catch(e) {}
+}
+
+function saveAchievements() {
+  try {
+    localStorage.setItem('baichan_achievements', JSON.stringify(achievements));
+  } catch(e) {}
+}
+
+function unlockAchievement(key) {
+  if (achievements[key] && !achievements[key].unlocked) {
+    achievements[key].unlocked = true;
+    saveAchievements();
+    showAchievementPopup(achievements[key]);
+  }
+}
+
+function showAchievementPopup(ach) {
+  const pop = document.createElement('div');
+  pop.style.position = 'fixed';
+  pop.style.bottom = '80px';
+  pop.style.right = '20px';
+  pop.style.background = 'linear-gradient(135deg, var(--gold-royal), var(--gold-dark))';
+  pop.style.border = '2.5px solid var(--primary-red-dark)';
+  pop.style.color = '#3e2603';
+  pop.style.padding = '12px 18px';
+  pop.style.borderRadius = '10px';
+  pop.style.boxShadow = '0 6px 20px rgba(0,0,0,0.35)';
+  pop.style.zIndex = '99999';
+  pop.style.fontFamily = "'Playfair Display', serif";
+  pop.style.fontWeight = '800';
+  pop.style.fontSize = '0.82rem';
+  pop.style.display = 'flex';
+  pop.style.alignItems = 'center';
+  pop.style.gap = '10px';
+  pop.style.animation = 'scrollOpen 0.4s ease forwards';
+  
+  pop.innerHTML = `
+    <span style="font-size:1.8rem;">${ach.emoji}</span>
+    <div>
+      <div style="color:var(--primary-red-dark); font-size:0.9rem; margin-bottom:2px;">MỞ KHÓA ẤN CHƯƠNG!</div>
+      <div style="font-size:0.78rem; font-weight:700;">${ach.title}</div>
+    </div>
+  `;
+  document.body.appendChild(pop);
+  
+  try { playGong(); } catch(e) {}
+  
+  setTimeout(() => {
+    pop.style.animation = 'fadeIn 0.4s ease reverse forwards';
+    setTimeout(() => pop.remove(), 400);
+  }, 4500);
+}
+
+// Tải ấn chương khi mở game
+loadAchievements();
+
+/* ============ AUDIO SYNTHESIZER (Trống, Chiêng, Kiếm, Kèn trận bằng Web Audio API) ============ */
+let waveNode = null;
+let waveFilter = null;
+let waveLFO = null;
+let delayNode = null;
+let delayFeedback = null;
+
+function getEchoNode() {
+  if (!audioCtx) return null;
+  if (!delayNode) {
+    try {
+      delayNode = audioCtx.createDelay();
+      delayNode.delayTime.value = 0.18; // 180ms delay
+      delayFeedback = audioCtx.createGain();
+      delayFeedback.gain.value = 0.28; // 28% feedback
+      
+      delayNode.connect(delayFeedback);
+      delayFeedback.connect(delayNode);
+      delayNode.connect(audioCtx.destination);
+    } catch(e) {}
+  }
+  return delayNode;
+}
+
+function playAmbientWaves() {
+  if (isMuted || !audioCtx) return;
+  if (window.ambientNoiseSource) return;
+  
+  try {
+    const bufferSize = 2 * audioCtx.sampleRate;
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = Math.random() * 2 - 1;
+    }
+    
+    const whiteNoise = audioCtx.createBufferSource();
+    whiteNoise.buffer = noiseBuffer;
+    whiteNoise.loop = true;
+    
+    waveFilter = audioCtx.createBiquadFilter();
+    waveFilter.type = 'lowpass';
+    waveFilter.Q.value = 1.0;
+    
+    waveNode = audioCtx.createGain();
+    waveNode.gain.value = 0.08; // Background waves sound
+    
+    waveLFO = audioCtx.createOscillator();
+    waveLFO.frequency.value = 0.16; // Slow wave cycles
+    const lfoGain = audioCtx.createGain();
+    lfoGain.gain.value = 220; // frequency range sweep
+    
+    waveLFO.connect(lfoGain);
+    lfoGain.connect(waveFilter.frequency);
+    
+    waveFilter.frequency.value = 320;
+    
+    whiteNoise.connect(waveFilter);
+    waveFilter.connect(waveNode);
+    waveNode.connect(audioCtx.destination);
+    
+    waveLFO.start();
+    whiteNoise.start();
+    
+    window.ambientNoiseSource = whiteNoise;
+  } catch (e) {
+    console.log("Failed to play ambient waves:", e);
+  }
+}
+
+function stopAmbientWaves() {
+  if (window.ambientNoiseSource) {
+    try { window.ambientNoiseSource.stop(); } catch(e){}
+    window.ambientNoiseSource = null;
+  }
+  if (waveLFO) {
+    try { waveLFO.stop(); } catch(e){}
+    waveLFO = null;
+  }
+}
+
+function ensureAudio(){
+  if(!audioCtx){
+    try{ 
+      audioCtx = new (window.AudioContext||window.webkitAudioContext)(); 
+      if (!isMuted) playAmbientWaves();
+    }catch(e){}
+  }
+  if(audioCtx && audioCtx.state === 'suspended'){ 
+    audioCtx.resume(); 
+    if (!isMuted) playAmbientWaves();
+  }
+  
+  // Phát nhạc nền
+  const bgMusic = document.getElementById('bgMusic');
+  if (bgMusic && !isMuted && bgMusic.paused) {
+    bgMusic.volume = 0.8; // Âm lượng nhạc nền to chuẩn
+    bgMusic.play().catch(e => {});
+  }
+}
+
+function tone(freq, start, dur, type='sine', vol=.45){
+  if(!audioCtx || isMuted) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, audioCtx.currentTime+start);
+  gain.gain.linearRampToValueAtTime(vol, audioCtx.currentTime+start+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+start+dur);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  const echo = getEchoNode();
+  if (echo) gain.connect(echo);
+  osc.start(audioCtx.currentTime+start);
+  osc.stop(audioCtx.currentTime+start+dur+0.05);
+}
+
+function playWarDrum() {
+  if (isMuted) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  
+  const now = audioCtx.currentTime;
+  const pattern = [0, 0.25, 0.5, 0.65, 0.8];
+  pattern.forEach((time, index) => {
+    const isDouble = index >= 3;
+    const vol = isDouble ? 0.55 : 0.75;
+    const dur = isDouble ? 0.15 : 0.3;
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(120, now + time);
+    osc.frequency.exponentialRampToValueAtTime(40, now + time + dur);
+    
+    gain.gain.setValueAtTime(0, now + time);
+    gain.gain.linearRampToValueAtTime(vol, now + time + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + time + dur);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const echo = getEchoNode();
+    if (echo) gain.connect(echo);
+    
+    osc.start(now + time);
+    osc.stop(now + time + dur + 0.05);
+  });
+}
+
+function playGong() {
+  if (isMuted) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  
+  const now = audioCtx.currentTime;
+  const duration = 1.6;
+  const freqs = [180, 290, 360, 440];
+  
+  freqs.forEach((freq, idx) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(idx === 0 ? 0.55 : 0.25, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const echo = getEchoNode();
+    if (echo) gain.connect(echo);
+    
+    osc.start(now);
+    osc.stop(now + duration + 0.1);
+  });
+}
+
+function playSwordClash() {
+  if (isMuted) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  
+  const now = audioCtx.currentTime;
+  const dur = 0.22;
+  
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  
+  osc1.type = 'triangle';
+  osc1.frequency.setValueAtTime(900, now);
+  osc1.frequency.linearRampToValueAtTime(600, now + dur);
+  
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(700, now);
+  osc2.frequency.linearRampToValueAtTime(950, now + dur);
+  
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.45, now + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  
+  osc1.connect(gain);
+  osc2.connect(gain);
+  gain.connect(audioCtx.destination);
+  const echo = getEchoNode();
+  if (echo) gain.connect(echo);
+  
+  osc1.start(now);
+  osc1.stop(now + dur + 0.05);
+  osc2.start(now);
+  osc2.stop(now + dur + 0.05);
+}
+
+function playHorn() {
+  if (isMuted) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  
+  const now = audioCtx.currentTime;
+  const dur = 1.1;
+  
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(110, now);
+  osc.frequency.linearRampToValueAtTime(130, now + 0.35);
+  osc.frequency.linearRampToValueAtTime(110, now + dur);
+  
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.55, now + 0.12);
+  gain.gain.linearRampToValueAtTime(0.55, now + dur - 0.25);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 350;
+  
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+  const echo = getEchoNode();
+  if (echo) gain.connect(echo);
+  
+  osc.start(now);
+  osc.stop(now + dur + 0.05);
+}
+
+function playBuzzSound() {
+  if (isMuted) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(120, now);
+  osc.frequency.linearRampToValueAtTime(80, now + 0.28);
+  
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.40, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+  
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  
+  osc.start(now);
+  osc.stop(now + 0.32);
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  const muteBtn = document.getElementById('muteBtn');
+  const bgMusic = document.getElementById('bgMusic');
+  if (muteBtn) {
+    muteBtn.innerHTML = isMuted ? '🔇 Tắt âm' : '🔊 Âm thanh';
+    muteBtn.classList.toggle('muted', isMuted);
+  }
+  if (isMuted) {
+    stopAmbientWaves();
+    if (bgMusic) bgMusic.pause();
+  } else {
+    ensureAudio();
+    playAmbientWaves();
+    if (bgMusic) {
+      bgMusic.volume = 0.8;
+      bgMusic.play().catch(e => {});
+    }
+  }
+}
+
+/* ============ CONFETTI (Pháo hoa giấy sắc màu) ============ */
+function spawnConfetti(){
+  const layer = document.getElementById('confetti-layer');
+  const colors = ['#8C1D26','#D4AF37','#1E503F','#F7E7B4','#5A1016'];
+  for(let i=0;i<32;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const size = 6 + Math.random()*8;
+    p.style.width = size+'px';
+    p.style.height = (size*0.7)+'px';
+    p.style.left = (Math.random()*100)+'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    const dur = 1.2 + Math.random()*1.0;
+    p.style.animation = `fall ${dur}s ease-in forwards`;
+    p.style.transform = `rotate(${Math.random()*360}deg)`;
+    layer.appendChild(p);
+    setTimeout(()=>p.remove(), dur*1000+50);
+  }
+}
+
+/* ============ UTILS ============ */
+function normalize(str){
+  return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9\s]/g,'').trim();
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+/* ============ CHIBI COMPANION COMPONENT ============ */
+function getChibiSVG(state) {
+  let eyes = `<ellipse cx="25" cy="35" rx="3" ry="4" fill="#1E1712"/><ellipse cx="45" cy="35" rx="3" ry="4" fill="#1E1712"/>`;
+  let mouth = `<path d="M32,42 Q35,45 38,42" stroke="#1E1712" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  let arms = `
+    <!-- Tay trai -->
+    <path d="M12,48 Q8,52 6,56" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Tay phai -->
+    <path d="M58,48 Q62,52 64,56" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+  `;
+  let sword = '';
+  let sweat = '';
+  let bodyBounce = 'animate-chibi-breath';
+
+  if (state === 'correct') {
+    eyes = `
+      <path d="M21,36 Q25,31 29,36" stroke="#1E1712" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M41,36 Q45,31 49,36" stroke="#1E1712" stroke-width="3" fill="none" stroke-linecap="round"/>
+    `;
+    mouth = `<path d="M30,41 Q35,48 40,41 Z" fill="#8C1D26" stroke="#1E1712" stroke-width="1.5"/>`;
+    arms = `
+      <path d="M12,48 Q6,46 10,40" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M58,48 Q62,35 68,26" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+    `;
+    sword = `
+      <g transform="translate(68, 26) rotate(-22)">
+        <rect x="-2" y="-20" width="4" height="20" fill="#E5E4E2" stroke="#1E1712" stroke-width="1"/>
+        <path d="M-4,-20 L0,-26 L4,-20 Z" fill="#E5E4E2" stroke="#1E1712" stroke-width="1"/>
+        <rect x="-5" y="0" width="10" height="3" fill="#D4AF37" rx="1"/>
+        <rect x="-2" y="3" width="4" height="6" fill="#8B5A2B"/>
+      </g>
+    `;
+    bodyBounce = 'animate-chibi-jump';
+  } else if (state === 'wrong') {
+    eyes = `
+      <path d="M21,33 Q25,37 29,33" stroke="#1E1712" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M41,33 Q45,37 49,33" stroke="#1E1712" stroke-width="3" fill="none" stroke-linecap="round"/>
+    `;
+    mouth = `<path d="M31,43 Q35,40 39,43" stroke="#1E1712" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    arms = `
+      <path d="M12,48 Q5,36 15,30" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M58,48 Q65,36 55,30" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+    `;
+    sweat = `<ellipse cx="14" cy="24" rx="2" ry="4" fill="#318fb5" transform="rotate(-15, 14, 24)" />`;
+    bodyBounce = 'animate-chibi-shake';
+  } else if (state === 'intro') {
+    eyes = `<ellipse cx="25" cy="35" rx="3" ry="4" fill="#1E1712"/><ellipse cx="45" cy="35" rx="3" ry="4" fill="#1E1712"/>`;
+    mouth = `<path d="M31,41 Q35,44 39,41" stroke="#1E1712" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    arms = `
+      <path d="M12,48 Q10,35 8,28" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M58,48 Q56,54 50,56" stroke="#8C1D26" stroke-width="5" stroke-linecap="round" fill="none"/>
+    `;
+    sword = `
+      <!-- Cờ trận Đại Việt ngũ sắc -->
+      <g transform="translate(8, 28)">
+        <line x1="0" y1="28" x2="0" y2="-24" stroke="#5A1016" stroke-width="2.5"/>
+        <rect x="-18" y="-24" width="18" height="18" fill="#D4AF37" stroke="#8C1D26" stroke-width="1.5"/>
+        <rect x="-14" y="-20" width="10" height="10" fill="#8C1D26"/>
+        <rect x="-11" y="-17" width="4" height="4" fill="#1E503F"/>
+      </g>
+    `;
+  }
+
+  return `
+    <svg viewBox="0 0 80 80" class="chibi-svg ${bodyBounce}">
+      ${state === 'correct' ? '<circle cx="40" cy="40" r="35" fill="rgba(212,175,55,0.25)" stroke="#D4AF37" stroke-width="1" stroke-dasharray="3,3" />' : ''}
+      <!-- Giáp vai và giáp ngực Hoàng gia -->
+      <path d="M20,55 C20,48, 60,48, 60,55 L65,75 L15,75 Z" fill="#8C1D26" stroke="#1E1712" stroke-width="2"/>
+      <path d="M15,53 C13,48 18,45 22,48 Z" fill="#D4AF37" stroke="#1E1712" stroke-width="1.5"/>
+      <path d="M65,53 C67,48 62,45 58,48 Z" fill="#D4AF37" stroke="#1E1712" stroke-width="1.5"/>
+      <path d="M32,55 L48,55 L44,70 L36,70 Z" fill="#D4AF37" stroke="#1E1712" stroke-width="1.5"/>
+      <circle cx="40" cy="62" r="6" fill="#D4AF37" stroke="#1E1712" stroke-width="1.5"/>
+      <circle cx="40" cy="62" r="2.5" fill="#FFF"/>
+      <rect x="36" y="44" width="8" height="8" fill="#FAD6A5" stroke="#1E1712" stroke-width="1.5"/>
+      <circle cx="40" cy="35" r="18" fill="#FAD6A5" stroke="#1E1712" stroke-width="2"/>
+      <path d="M22,32 C20,38, 22,44, 23,45 C24,42, 23,38, 24,32" fill="#1E1712" />
+      <path d="M58,32 C60,38, 58,44, 57,45 C56,42, 57,38, 56,32" fill="#1E1712" />
+      ${eyes}
+      ${mouth}
+      <circle cx="23" cy="38" r="2.5" fill="#FFA07A" opacity="0.6"/>
+      <circle cx="47" cy="38" r="2.5" fill="#FFA07A" opacity="0.6"/>
+      <!-- Mũ giáp chiến trận rực rỡ -->
+      <path d="M21,26 C21,12, 59,12, 59,26 Z" fill="#D4AF37" stroke="#1E1712" stroke-width="2"/>
+      <path d="M21,26 L59,26 L54,23 L26,23 Z" fill="#8C1D26" />
+      <path d="M36,12 L44,12 L40,4 Z" fill="#D4AF37" stroke="#1E1712" stroke-width="1.5"/>
+      <path d="M40,4 C38,0, 42,-5, 44,-8 C45,-5, 42,0, 40,4" fill="#8C1D26" />
+      <circle cx="40" cy="18" r="2.5" fill="#8C1D26" stroke="#1E1712" stroke-width="1"/>
+      <path d="M36,14 Q40,6 44,14" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+      ${arms}
+      ${sword}
+      ${sweat}
+    </svg>
+  `;
+}
+
+function updateCompanion(state, text) {
+  const avatar = document.getElementById('chibiAvatar');
+  const txt = document.getElementById('chibiText');
+  if (avatar && txt) {
+    avatar.innerHTML = getChibiSVG(state);
+    txt.innerHTML = text;
+    
+    // Khởi động lại hoạt cảnh bằng cách loại bỏ và ép tải lại
+    const svgEl = avatar.querySelector('.chibi-svg');
+    if (svgEl) {
+      svgEl.className = 'chibi-svg';
+      void svgEl.offsetWidth; // ép reflow
+      let animClass = 'animate-chibi-breath';
+      if (state === 'correct') animClass = 'animate-chibi-jump';
+      else if (state === 'wrong') animClass = 'animate-chibi-shake';
+      svgEl.classList.add(animClass);
+    }
+  }
+}
+
+/* ============ RENDER SHELL ============ */
+const app = document.getElementById('app');
+
+function initSparks() {
+  const canvas = document.createElement('canvas');
+  canvas.id = 'ambient-canvas';
+  canvas.style.position = 'fixed';
+  canvas.style.top = '0';
+  canvas.style.left = '0';
+  canvas.style.width = '100vw';
+  canvas.style.height = '100vh';
+  canvas.style.pointerEvents = 'none';
+  canvas.style.zIndex = '1';
+  document.body.appendChild(canvas);
+  
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+  
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+  
+  const particles = [];
+  const particleCount = 35;
+  
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height + height,
+      size: 1.2 + Math.random() * 2.8,
+      speedY: 0.35 + Math.random() * 0.75,
+      speedX: -0.2 + Math.random() * 0.4,
+      opacity: 0.15 + Math.random() * 0.45,
+      oscillation: Math.random() * Math.PI * 2,
+      oscillationSpeed: 0.01 + Math.random() * 0.015
+    });
+  }
+  
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particleCount; i++) {
+      const p = particles[i];
+      p.y -= p.speedY;
+      p.x += Math.sin(p.oscillation) * 0.3 + p.speedX;
+      p.oscillation += p.oscillationSpeed;
+      
+      if (p.y < -10) {
+        p.y = height + 10;
+        p.x = Math.random() * width;
+        p.opacity = 0.15 + Math.random() * 0.45;
+      }
+      
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity})`;
+      ctx.shadowBlur = 6;
+      ctx.shadowColor = '#D4AF37';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* ============ INTERACTIVE WATER RIPPLES ============ */
+function initWaterRipples() {
+  if (window.waterRipplesInitialized) return;
+  document.addEventListener('click', (e) => {
+    ensureAudio();
+    createRipple(e.clientX, e.clientY);
+  });
+  window.waterRipplesInitialized = true;
+}
+
+function createRipple(x, y) {
+  const ripple = document.createElement('div');
+  ripple.className = 'click-ripple';
+  ripple.style.left = `${x}px`;
+  ripple.style.top = `${y}px`;
+  document.body.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 800);
+}
+
+/* ============ SPECIAL STRATEGY SYNTHESIZERS ============ */
+function playShieldClang() {
+  if (isMuted || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(450, now);
+  osc.frequency.linearRampToValueAtTime(150, now + 0.3);
+  
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.45, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+  
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  const echo = getEchoNode();
+  if (echo) gain.connect(echo);
+  osc.start(now);
+  osc.stop(now + 0.45);
+}
+
+function playFireAttackSound() {
+  if (isMuted || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  for (let i = 0; i < 10; i++) {
+    const time = now + i * 0.06;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = 90 + Math.random() * 180;
+    
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(0.35, time + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(time);
+    osc.stop(time + 0.07);
+  }
+}
+
+function playWaterSplashSound() {
+  if (isMuted || !audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const bufferSize = audioCtx.sampleRate * 0.45;
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = Math.random() * 2 - 1;
+    }
+    
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(900, now);
+    filter.frequency.exponentialRampToValueAtTime(140, now + 0.4);
+    
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.35, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+    
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    noise.start(now);
+    noise.stop(now + 0.45);
+  } catch(e) {}
+}
+
+/* ============ KẾ THÀNH QUÂN SỰ LOGIC ============ */
+function updateStrategiesUI() {
+  const shieldBtn = document.getElementById('stratShield');
+  const halfBtn = document.getElementById('stratHalf');
+  const hintBtn = document.getElementById('stratHint');
+  
+  if (shieldBtn) {
+    shieldBtn.disabled = !strategies.shield.available;
+    shieldBtn.classList.toggle('active', strategies.shield.active);
+    if (!strategies.shield.available) shieldBtn.innerHTML = "🛡️ Đã dùng [Lá Chắn]";
+  }
+  if (halfBtn) {
+    const q = QUESTIONS[idx];
+    halfBtn.disabled = !strategies.half.available || q.type !== 'mc';
+    if (!strategies.half.available) halfBtn.innerHTML = "🔥 Đã dùng [Hỏa Công]";
+  }
+  if (hintBtn) {
+    hintBtn.disabled = !strategies.hint.available;
+    if (!strategies.hint.available) hintBtn.innerHTML = "⛵ Đã dùng [Nhử Địch]";
+  }
+}
+
+function useStrategy(type) {
+  const q = QUESTIONS[idx];
+  ensureAudio();
+  
+  if (type === 'shield' && strategies.shield.available) {
+    strategies.shield.active = !strategies.shield.active;
+    playShieldClang();
+    updateCompanion('intro', '🛡️ Ta đã bố trí kế sách Vườn Không Nhà Trống. Nếu sĩ tử trả lời sai, ta sẽ hỗ trợ chặn đứng!');
+    updateStrategiesUI();
+  } 
+  else if (type === 'half' && strategies.half.available && q.type === 'mc') {
+    strategies.half.available = false;
+    playFireAttackSound();
+    
+    // Tìm 2 đáp án sai để loại bỏ
+    const correctIndex = q.correct;
+    const buttons = [...document.querySelectorAll('.opt-btn')];
+    
+    // Xáo trộn chỉ số các nút để chọn ngẫu nhiên
+    const indices = [0, 1, 2, 3].filter(i => i !== correctIndex);
+    const selectedToDisable = shuffle(indices).slice(0, 2);
+    
+    buttons.forEach((btn, index) => {
+      if (selectedToDisable.includes(index)) {
+        btn.disabled = true;
+        btn.style.opacity = '0.22';
+        btn.style.pointerEvents = 'none';
+        btn.innerHTML = "❌ Bị thiêu rụi";
+      }
+    });
+    
+    updateCompanion('correct', '🔥 Hỏa công Vân Đồn thiêu rụi thuyền lương địch! Hai đáp án sai đã bị loại trừ.');
+    updateStrategiesUI();
+  } 
+  else if (type === 'hint' && strategies.hint.available) {
+    strategies.hint.available = false;
+    playWaterSplashSound();
+    
+    // Tạo hiệu ứng cọc nhọn nhấp nhô rực sáng
+    const stakes = [...document.querySelectorAll('.stake')];
+    stakes.forEach((stk, i) => {
+      stk.style.transition = 'all 0.15s ease';
+      setTimeout(() => {
+        stk.style.transform = 'translateY(-8px) scale(1.4)';
+        stk.style.filter = 'drop-shadow(0 0 6px var(--gold-royal))';
+        setTimeout(() => {
+          stk.style.transform = '';
+          stk.style.filter = '';
+        }, 300);
+      }, i * 25);
+    });
+    
+    // Hiển thị gợi ý của tướng quân
+    let text = q.hint || "Hãy cân nhắc kỹ mưu mẹo binh pháp, ta tin tưởng mưu trí của nhà ngươi!";
+    updateCompanion('correct', '⛵ Gợi ý tướng quân: ' + text);
+    
+    const hintArea = document.getElementById('hintArea');
+    if (hintArea) {
+      hintArea.innerHTML = '💡 Gợi ý tướng quân: ' + (q.hint || q.story.slice(0, 80) + "...");
+    }
+    updateStrategiesUI();
+  }
+
+  // Kiểm tra mở khóa Ấn chương Thần Cơ Diệu Toán
+  if (!strategies.shield.available && !strategies.half.available && !strategies.hint.available) {
+    unlockAchievement('tactician');
+  }
+}
+
+/* ============ BINH THƯ CÁC (LIBRARY OVERLAY) ============ */
+function openLibrary() {
+  ensureAudio();
+  playGong();
+  
+  let overlay = document.getElementById('libraryOverlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'libraryOverlay';
+    overlay.className = 'library-overlay';
+    document.body.appendChild(overlay);
+  }
+  
+  overlay.style.display = 'flex';
+  renderLibraryContent('map');
+}
+
+function closeLibrary() {
+  ensureAudio();
+  playWarDrum();
+  const overlay = document.getElementById('libraryOverlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+function renderLibraryContent(tabName) {
+  const overlay = document.getElementById('libraryOverlay');
+  if (!overlay) return;
+  
+  let contentHTML = '';
+  if (tabName === 'map') {
+    contentHTML = `
+      <div class="interactive-map-container">
+        <h3 style="font-family:'Cinzel', serif; color:var(--primary-red); margin-top:0; text-align:center;">BẢN ĐỒ CHIẾN THUẬT BẠCH ĐẰNG GIANG 1288</h3>
+        <p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:12px; text-align:center;">
+          Bấm vào các số từ <b>1 đến 4</b> để xem chi tiết mưu lược mai phục.
+        </p>
+        <svg viewBox="0 0 500 280" style="background:#e3d2aa; border: 2.5px solid var(--gold-royal); border-radius:8px; width:100%; height:auto; box-shadow:inset 0 3px 10px rgba(0,0,0,0.15);">
+          <!-- River path -->
+          <path d="M 0 80 Q 150 70 200 130 T 400 170 Q 450 180 500 160 L 500 280 L 0 280 Z" fill="#a4c4d4" opacity="0.8"/>
+          <path d="M 0 80 Q 150 70 200 130 T 400 170 Q 450 180 500 160" fill="none" stroke="#1A5470" stroke-width="2.5"/>
+          <path d="M 0 110 Q 140 100 180 155 T 390 195 Q 440 200 500 180" fill="none" stroke="#2C789E" stroke-width="1.2" stroke-dasharray="4 3"/>
+          
+          <!-- Text labels -->
+          <text x="440" y="250" font-family="Cinzel" font-size="9" fill="#1A5470" font-weight="bold">VỊNH HẠ LONG (BIỂN)</text>
+          <text x="45" y="145" font-family="Cinzel" font-size="11" fill="#1A5470" font-weight="bold" transform="rotate(-6, 45, 145)">SÔNG BẠCH ĐẰNG</text>
+          
+          <!-- 1. Stakes -->
+          <g onclick="showMapDetail('stakes')" cursor="pointer">
+            <path d="M 220 100 L 250 185" stroke="#8C1D26" stroke-width="4.5" stroke-dasharray="5 4"/>
+            <circle cx="235" cy="142" r="11" fill="#8C1D26" stroke="#fff" stroke-width="1.5" class="map-pulse"/>
+            <text x="235" y="145" font-family="Be Vietnam Pro" font-size="9" fill="#fff" font-weight="bold" text-anchor="middle">1</text>
+            <text x="235" y="90" font-family="Cinzel" font-size="8" fill="#8C1D26" font-weight="bold" text-anchor="middle">TRẬN ĐỊA CỌC</text>
+          </g>
+          
+          <!-- 2. Ambush North -->
+          <g onclick="showMapDetail('ambush_north')" cursor="pointer">
+            <circle cx="150" cy="50" r="11" fill="#1E503F" stroke="#fff" stroke-width="1.5" class="map-pulse"/>
+            <text x="150" y="53" font-family="Be Vietnam Pro" font-size="9" fill="#fff" font-weight="bold" text-anchor="middle">2</text>
+            <text x="150" y="34" font-family="Cinzel" font-size="8" fill="#1E503F" font-weight="bold" text-anchor="middle">MAI PHỤC BẮC</text>
+          </g>
+          
+          <!-- 3. Ambush South -->
+          <g onclick="showMapDetail('ambush_south')" cursor="pointer">
+            <circle cx="280" cy="220" r="11" fill="#1E503F" stroke="#fff" stroke-width="1.5" class="map-pulse"/>
+            <text x="280" y="223" font-family="Be Vietnam Pro" font-size="9" fill="#fff" font-weight="bold" text-anchor="middle">3</text>
+            <text x="280" y="242" font-family="Cinzel" font-size="8" fill="#1E503F" font-weight="bold" text-anchor="middle">MAI PHỤC NAM</text>
+          </g>
+          
+          <!-- 4. Enemy fleet -->
+          <g onclick="showMapDetail('enemy_fleet')" cursor="pointer">
+            <circle cx="420" cy="165" r="11" fill="#5A1016" stroke="#fff" stroke-width="1.5" class="map-pulse"/>
+            <text x="420" y="168" font-family="Be Vietnam Pro" font-size="9" fill="#fff" font-weight="bold" text-anchor="middle">4</text>
+            <text x="420" y="148" font-family="Cinzel" font-size="8" fill="#5A1016" font-weight="bold" text-anchor="middle">THUYỀN ĐỊCH TIẾN</text>
+          </g>
+        </svg>
+        <div id="mapDetailPanel" style="margin-top:8px; padding:14px; background:rgba(170,130,10,0.06); border:1.5px dashed var(--gold-royal); border-radius:8px; min-height:80px; font-size:0.9rem; line-height:1.6; color:var(--ink-soft);">
+          👉 <b>Bấm vào vòng tròn nhấp nháy trên bản đồ</b> để thấu hiểu trận pháp mai phục vĩ đại Bạch Đằng 1288 của Đức Thánh Trần!
+        </div>
+      </div>
+    `;
+  } 
+  else if (tabName === 'generals') {
+    contentHTML = `
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <h3 style="font-family:'Cinzel', serif; color:var(--primary-red); margin-top:0; text-align:center;">DANH TƯỚNG ANH HÙNG NHÀ TRẦN</h3>
+        
+        <div style="padding:14px; background:#FFFDF7; border:1px solid var(--paper-line); border-radius:8px;">
+          <h4 style="font-family:'Cinzel', serif; color:var(--primary-red-dark); margin:0 0 6px 0;">🛡️ Hưng Đạo Đại Vương Trần Quốc Tuấn</h4>
+          <p style="font-size:0.88rem; line-height:1.5; color:var(--ink-soft); margin:0;">
+            Quốc công Tiết chế, nhà quân sự kiệt xuất bậc nhất lịch sử. Người thống lĩnh quân dân Đại Việt 3 lần đánh bại vó ngựa Nguyên Mông. Tác giả <i>Hịch Tướng Sĩ</i>, <i>Binh Thư Yếu Lược</i>, đề xướng triết lý "Khoan thư sức dân để làm kế sâu rễ bền gốc".
+          </p>
+        </div>
+        
+        <div style="padding:14px; background:#FFFDF7; border:1px solid var(--paper-line); border-radius:8px;">
+          <h4 style="font-family:'Cinzel', serif; color:var(--primary-red-dark); margin:0 0 6px 0;">⚔️ Hoài Văn Hầu Trần Quốc Toản</h4>
+          <p style="font-size:0.88rem; line-height:1.5; color:var(--ink-soft); margin:0;">
+            Thiếu niên anh hùng 15 tuổi bóp nát quả cam vì phẫn chí không được bàn việc nước. Ông tự chiêu mộ hơn 1000 binh sĩ làm nghĩa quân dưới lá cờ thêu 6 chữ vàng <b>"Phá Cường Địch, Báo Hoàng Ân"</b>, lập nhiều công lớn chống quân Toa Đô.
+          </p>
+        </div>
+        
+        <div style="padding:14px; background:#FFFDF7; border:1px solid var(--paper-line); border-radius:8px;">
+          <h4 style="font-family:'Cinzel', serif; color:var(--primary-red-dark); margin:0 0 6px 0;">🛡️ Điện Súy Đại Tướng Phạm Ngũ Lão</h4>
+          <p style="font-size:0.88rem; line-height:1.5; color:var(--ink-soft); margin:0;">
+            Vị danh tướng ngồi đan sọt bên đường mà lòng nghĩ việc nước đến nỗi giặc đâm giáo vào đùi không biết. Là học trò xuất sắc được Trần Hưng Đạo gả con gái nuôi và rèn giũa binh pháp, thống lĩnh ba quân lập nhiều đại công hiểm hách.
+          </p>
+        </div>
+      </div>
+    `;
+  } 
+  else if (tabName === 'tactics') {
+    contentHTML = `
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <h3 style="font-family:'Cinzel', serif; color:var(--primary-red); margin-top:0; text-align:center;">BINH PHÁP ĐẠI VIỆT KHÁNG CHIẾN</h3>
+        
+        <div style="padding:14px; background:#FFFDF7; border:1px solid var(--paper-line); border-radius:8px;">
+          <h4 style="font-family:'Cinzel', serif; color:var(--primary-red-dark); margin:0 0 6px 0;">📜 Chiến thuật "Vườn Không Nhà Trống"</h4>
+          <p style="font-size:0.88rem; line-height:1.5; color:var(--ink-soft); margin:0;">
+            Khi giặc hung hãn kéo sang, ta chủ động sơ tán toàn bộ nhân dân, cất giấu thóc gạo của cải ở kinh thành. Quân giặc viễn chinh đói khát, kiệt quệ tinh thần tự khắc rơi vào cảnh hỗn loạn, lúc đó ta mới thực hiện tổng phản công quét sạch địch.
+          </p>
+        </div>
+        
+        <div style="padding:14px; background:#FFFDF7; border:1px solid var(--paper-line); border-radius:8px;">
+          <h4 style="font-family:'Cinzel', serif; color:var(--primary-red-dark); margin:0 0 6px 0;">⚔️ "Dùng Đoản Binh Chế Trường Trận"</h4>
+          <p style="font-size:0.88rem; line-height:1.5; color:var(--ink-soft); margin:0;">
+            Mưu lược dùng sức bền nhỏ chế ngự khổng lồ. Đại Việt dùng thuyền nhỏ cơ động chớp nhoáng trên đầm lầy sông nước, đánh tiêu hao quấy phá thuyền chiến to lớn nặng nề của địch, khắc chế thế mạnh kỵ binh thiện chiến của kỵ sĩ Mông Cổ.
+          </p>
+        </div>
+        
+        <div style="padding:14px; background:#FFFDF7; border:1px solid var(--paper-line); border-radius:8px;">
+          <h4 style="font-family:'Cinzel', serif; color:var(--primary-red-dark); margin:0 0 6px 0;">🛡️ Hào Khí Đông A - Sức Mạnh Lòng Dân</h4>
+          <p style="font-size:0.88rem; line-height:1.5; color:var(--ink-soft); margin:0;">
+            Chiến thắng không chỉ nhờ mưu tướng mà nhờ sự đoàn kết keo sơn của toàn thể xã hội. Hội nghị Bình Than liên kết quý tộc, Hội nghị Diên Hồng động viên bô lão và thứ dân, tạo nên làn sóng quyết tâm "Sát Thát" vững chãi như núi non Đại Việt.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+  else if (tabName === 'medals') {
+    let medalsHTML = '';
+    for (let key in achievements) {
+      const ach = achievements[key];
+      const statusClass = ach.unlocked ? 'unlocked' : '';
+      medalsHTML += `
+        <div class="medal-stamp ${statusClass}">
+          <span class="medal-emoji">${ach.emoji}</span>
+          <span class="medal-title-abbr">${ach.abbr}</span>
+          <span class="tooltip-text"><b>${ach.title}</b><br>${ach.desc}<br>Trạng thái: <b>${ach.unlocked ? 'Đã mở khóa ✔' : 'Đang khóa 🔒'}</b></span>
+        </div>
+      `;
+    }
+    contentHTML = `
+      <div style="display:flex; flex-direction:column; gap:16px; align-items:center;">
+        <h3 style="font-family:'Cinzel', serif; color:var(--primary-red); margin-top:0; text-align:center;">ẤN CHƯƠNG CHIẾN TÍCH HOÀNG GIA</h3>
+        <p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:12px; text-align:center; max-width:500px;">
+          Rèn binh luyện võ, giải đáp sử thư oanh liệt và chỉ huy chiến dịch Bạch Đằng oai hùng để mở khóa đầy đủ các ấn chương hoàng gia lấp lánh bên dưới. Di chuột lên ấn để xem cách mở khóa.
+        </p>
+        <div class="achievements-gallery">
+          ${medalsHTML}
+        </div>
+      </div>
+    `;
+  }
+  
+  overlay.innerHTML = `
+    <div class="library-scroll">
+      <button class="library-close-btn" onclick="closeLibrary()">✕</button>
+      <div class="library-tabs">
+        <button class="library-tab ${tabName==='map'?'active':''}" onclick="renderLibraryContent('map')">🗺️ Bản Đồ Chiến Tích</button>
+        <button class="library-tab ${tabName==='generals'?'active':''}" onclick="renderLibraryContent('generals')">⚔️ Anh Hùng Đông A</button>
+        <button class="library-tab ${tabName==='tactics'?'active':''}" onclick="renderLibraryContent('tactics')">📜 Binh Pháp Độc Đáo</button>
+        <button class="library-tab ${tabName==='medals'?'active':''}" onclick="renderLibraryContent('medals')">🏅 Ấn Chương Hoàng Triều</button>
+      </div>
+      <div class="library-content">
+        ${contentHTML}
+      </div>
+    </div>
+  `;
+}
+
+function showMapDetail(type) {
+  const panel = document.getElementById('mapDetailPanel');
+  if (!panel) return;
+  
+  playSwordClash();
+  let details = '';
+  if (type === 'stakes') {
+    details = `<b>(1) Trận địa cọc Bạch Đằng:</b> Đại tướng Trần Quốc Tuấn lập bãi cọc lim bịt sắt nhọn cắm sâu lòng sông. Thuyền giặc vào lúc triều dâng bị che khuất; khi triều rút thuyền va cọc đắm vỡ hàng loạt.`;
+  } else if (type === 'ambush_north') {
+    details = `<b>(2) Quân mai phục phía Bắc (Yên Hưng):</b> Thủy bộ quân nhà Trần núp trong rừng rậm đầm lầy mạn bắc sông, tràn ra kẹp chặn sườn thuyền chiến Nguyên khi chúng vướng bãi cọc đâm va hỗn loạn.`;
+  } else if (type === 'ambush_south') {
+    details = `<b>(3) Quân mai phục phía Nam (Tràng Kênh):</b> Hướng phục kích bọc hông hiểm yếu, đón lõng giặc trên các đồi đá vôi Tràng Kênh, giáng đá sấm sét đè bẹp đường tẩu thoát của thủy bộ địch.`;
+  } else if (type === 'enemy_fleet') {
+    details = `<b>(4) Thủy quân Nguyên Mông (Ô Mã Nhi dẫn đầu):</b> Hơn 400 hạm đội lọt sâu vào lưới phục kích. Tướng giặc Ô Mã Nhi kiêu ngạo bị dồn ứ trước bãi cọc nhọn gãy vỡ, bất lực chịu bắt sống.`;
+  }
+  panel.innerHTML = details;
+}
+
+/* ============ KÝ TRẬN BẠCH ĐẰNG (TACTICAL NAVY GAME) ============ */
+let battleStakesCount = 0;
+let battleRaftsCount = 0;
+let battleArrowsCount = 0;
+
+let battleSelectedTool = null; // 'stake', 'raft', 'arrow'
+let battleGrid = []; // 8 columns x 6 rows
+let battleShips = [];
+let battleRafts = [];
+let battleExplosions = [];
+let battleCanvas = null;
+let battleCtx = null;
+let battleLoopId = null;
+let battleTideState = 'planning'; // 'planning', 'fighting', 'victory'
+let columnsCount = 8;
+let rowsCount = 6;
+let cellWidth = 100; // grid column width on 800px canvas
+let cellHeight = 75; // grid row height on 450px canvas
+let waterOffset = 0;
+
+function selectBattleTool(type) {
+  battleSelectedTool = type;
+  document.getElementById('btnPlaceStake').classList.toggle('active', type === 'stake');
+  document.getElementById('btnPlaceRaft').classList.toggle('active', type === 'raft');
+  document.getElementById('btnFireArrow').classList.toggle('active', type === 'arrow');
+}
+
+function initBattleGame() {
+  if (battleLoopId) cancelAnimationFrame(battleLoopId);
+  
+  // Tài nguyên tích lũy từ kết quả trắc nghiệm
+  battleStakesCount = score;
+  battleRaftsCount = Math.floor(score / 4) + 1;
+  battleArrowsCount = Math.floor(score / 2) + 2;
+  
+  battleGrid = Array(columnsCount).fill().map(() => Array(rowsCount).fill(false));
+  battleShips = [];
+  battleRafts = [];
+  battleExplosions = [];
+  battleTideState = 'planning';
+  battleSelectedTool = 'stake';
+  
+  // Ẩn Companion khi bắt đầu Kỳ Trận
+  const compBox = document.getElementById('companionBox');
+  if (compBox) compBox.style.display = 'none';
+  
+  // Render giao diện Kỳ Trận
+  app.innerHTML = `
+    <div class="card" style="max-width: 900px; padding: 24px; position:relative; z-index: 10;">
+      <div class="card-border-motif"></div>
+      <div class="corner-decor corner-tl"></div>
+      <div class="corner-decor corner-tr"></div>
+      <div class="corner-decor corner-bl"></div>
+      <div class="corner-decor corner-br"></div>
+      
+      <div class="hoanh-phi">
+        <span>KỲ TRẬN BẠCH ĐẰNG</span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; gap: 15px; margin-bottom: 12px; font-family: 'Playfair Display', serif; font-weight:800; font-size:0.95rem; margin-top:8px;">
+        <div style="color: var(--primary-red-dark);">🛡️ Tổng chỉ huy: Hoài Văn Hầu Trần Quốc Toản</div>
+        <div id="battleTimerText" style="color: var(--gold-dark);">Triều cường dâng... Hãy cắm cọc bẫy địch!</div>
+      </div>
+      
+      <div class="battle-wrap" style="position: relative; width: 100%; border: 3px double var(--gold-royal); border-radius: 8px; overflow: hidden; background: #153F54;">
+        <canvas id="battleCanvas" width="800" height="450" style="display: block; width: 100%; height: auto;"></canvas>
+      </div>
+      
+      <div class="battle-tools-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; flex-wrap:wrap;">
+        <div style="display: flex; gap: 8px; flex-wrap:wrap;">
+          <button class="btn-tool active" id="btnPlaceStake" onclick="selectBattleTool('stake')">
+            🪵 Cọc Gỗ (<span id="countStakes">${battleStakesCount}</span>)
+          </button>
+          <button class="btn-tool" id="btnPlaceRaft" onclick="selectBattleTool('raft')">
+            🔥 Bè Hỏa Công (<span id="countRafts">${battleRaftsCount}</span>)
+          </button>
+          <button class="btn-tool" id="btnFireArrow" onclick="selectBattleTool('arrow')">
+            🏹 Tên Lửa (<span id="countArrows">${battleArrowsCount}</span>)
+          </button>
+        </div>
+        <button class="btn btn-primary" id="btnStartAttack" onclick="startBattleFight()" style="padding:11px 26px; font-size:0.95rem;">
+          RÚT NƯỚC - TỔNG TẤN CÔNG! ⚔️
+        </button>
+      </div>
+      
+      <div id="battleInstructions" style="margin-top:12px; font-size:0.85rem; color:var(--ink-soft); line-height:1.6; border-top:1px dashed var(--gold-royal); padding-top:10px;">
+        💡 <b>Binh pháp dàn trận cọc gỗ Bạch Đằng:</b><br>
+        1. Chọn <b>Cọc Gỗ 🪵</b> và nhấp chuột vào sông (các dòng giữa) để cắm cọc. Thuyền địch va phải cọc gỗ sẽ bị kẹt lại.<br>
+        2. Nhấn nút <b>TỔNG TẤN CÔNG</b> để triều rút nhanh, lộ bãi cọc nhọn. Lúc này giặc Nguyên Mông (dẫn đầu bởi soái hạm Ô Mã Nhi) sẽ tháo chạy xuôi dòng.<br>
+        3. Chọn <b>Bè Hỏa Công 🔥</b> rồi click vào dòng đầu để thả bè lửa thiêu rụi giặc, hoặc click trực tiếp vào thuyền để phóng <b>Tên Lửa 🏹</b> tiêu diệt chúng!
+      </div>
+    </div>
+  `;
+  
+  battleCanvas = document.getElementById('battleCanvas');
+  battleCtx = battleCanvas.getContext('2d');
+  
+  battleCanvas.addEventListener('mousedown', handleBattleCanvasClick);
+  runBattleLoop();
+}
+
+function handleBattleCanvasClick(e) {
+  const rect = battleCanvas.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 800;
+  const y = ((e.clientY - rect.top) / rect.height) * 450;
+  
+  const col = Math.floor(x / cellWidth);
+  const row = Math.floor(y / cellHeight);
+  
+  if (col < 0 || col >= columnsCount || row < 0 || row >= rowsCount) return;
+  
+  ensureAudio();
+  
+  if (battleTideState === 'planning') {
+    if (battleSelectedTool === 'stake') {
+      if (row >= 1 && row <= 4) {
+        const hasStake = battleGrid[col][row];
+        if (hasStake) {
+          battleGrid[col][row] = false;
+          battleStakesCount++;
+          playSwordClash();
+        } else if (battleStakesCount > 0) {
+          battleGrid[col][row] = true;
+          battleStakesCount--;
+          playShieldClang();
+        }
+        document.getElementById('countStakes').innerText = battleStakesCount;
+      }
+    }
+  } 
+  else if (battleTideState === 'fighting') {
+    if (battleSelectedTool === 'raft' && battleRaftsCount > 0) {
+      if (row === 0) {
+        battleRafts.push({
+          x: col * cellWidth + cellWidth / 2,
+          y: 30,
+          speedY: 2.2,
+          radius: 12
+        });
+        battleRaftsCount--;
+        document.getElementById('countRafts').innerText = battleRaftsCount;
+        playFireAttackSound();
+      }
+    } 
+    else if (battleSelectedTool === 'arrow' && battleArrowsCount > 0) {
+      battleExplosions.push({
+        x: x,
+        y: y,
+        radius: 1,
+        maxRadius: 35,
+        color: '#FFA500',
+        life: 20
+      });
+      battleArrowsCount--;
+      document.getElementById('countArrows').innerText = battleArrowsCount;
+      playSwordClash();
+      
+      battleShips.forEach(ship => {
+        const dx = ship.x - x;
+        const dy = ship.y - y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 40) {
+          ship.hp -= 35;
+          ship.underFire = true;
+        }
+      });
+    }
+  }
+}
+
+function startBattleFight() {
+  if (battleTideState !== 'planning') return;
+  battleTideState = 'fighting';
+  
+  selectBattleTool('raft');
+  
+  document.getElementById('btnStartAttack').style.display = 'none';
+  document.getElementById('battleTimerText').innerText = "Thủy triều rút cạn! Chiến hạm giặc bắt đầu rơi vào bẫy cọc Bạch Đằng!";
+  
+  playHorn();
+  
+  const spawnColumns = [0, 1, 2, 3, 4, 5, 6, 7];
+  shuffle(spawnColumns);
+  
+  // Soái hạm Ô Mã Nhi (Tàu chính)
+  battleShips.push({
+    id: 'omany',
+    name: 'Soái hạm Ô Mã Nhi 👑',
+    x: 3.5 * cellWidth + cellWidth/2,
+    y: -80,
+    width: 48,
+    height: 70,
+    speedY: 0.55,
+    hp: 450,
+    maxHp: 450,
+    isBoss: true,
+    stuckTimer: 0,
+    col: 4,
+    row: -1
+  });
+  
+  // Tàu vận tải lương thực và tàu hộ vệ
+  for (let i = 0; i < 6; i++) {
+    const col = spawnColumns[i % spawnColumns.length];
+    const isEscort = i % 2 === 0;
+    battleShips.push({
+      id: 'ship_' + i,
+      name: isEscort ? 'Hộ vệ chiến hạm' : 'Tàu tải lương Mông Cổ',
+      x: col * cellWidth + cellWidth/2,
+      y: -120 - i * 110,
+      width: 32,
+      height: 52,
+      speedY: isEscort ? 0.75 : 0.48,
+      hp: isEscort ? 180 : 250,
+      maxHp: isEscort ? 180 : 250,
+      isBoss: false,
+      stuckTimer: 0,
+      col: col,
+      row: -1
+    });
+  }
+}
+
+function runBattleLoop() {
+  if (!battleCanvas || !battleCtx) return;
+  
+  const ctx = battleCtx;
+  const w = battleCanvas.width;
+  const h = battleCanvas.height;
+  
+  // 1. Vẽ sông nước
+  ctx.fillStyle = '#1A5470';
+  ctx.fillRect(0, 0, w, h);
+  
+  ctx.strokeStyle = '#2C789E';
+  ctx.lineWidth = 2;
+  waterOffset += 0.8;
+  if (waterOffset > 40) waterOffset = 0;
+  
+  for (let i = -40; i < h + 40; i += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, i + waterOffset);
+    ctx.bezierCurveTo(w/3, i + waterOffset - 10, w*2/3, i + waterOffset + 10, w, i + waterOffset);
+    ctx.stroke();
+  }
+  
+  // 2. Vẽ lưới dàn cọc khi ở trạng thái lập kế hoạch
+  if (battleTideState === 'planning') {
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([5, 5]);
+    
+    for (let c = 1; c < columnsCount; c++) {
+      ctx.beginPath();
+      ctx.moveTo(c * cellWidth, 0);
+      ctx.lineTo(c * cellWidth, h);
+      ctx.stroke();
+    }
+    
+    for (let r = 1; r < rowsCount; r++) {
+      ctx.beginPath();
+      ctx.moveTo(0, r * cellHeight);
+      ctx.lineTo(w, r * cellHeight);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    
+    ctx.fillStyle = 'rgba(140, 29, 38, 0.1)';
+    ctx.fillRect(0, 0, w, cellHeight);
+    ctx.fillStyle = 'rgba(140, 29, 38, 0.4)';
+    ctx.font = "800 11px Cinzel, serif";
+    ctx.fillText("⚠️ NƠI QUÂN NGUYÊN MÔNG XUẤT PHÁT (KHÔNG ĐƯỢC CẮM CỌC)", w/2 - 170, 42);
+  }
+  
+  // 3. Vẽ cọc gỗ Bạch Đằng
+  ctx.strokeStyle = '#3e2603';
+  ctx.lineWidth = 1;
+  for (let c = 0; c < columnsCount; c++) {
+    for (let r = 0; r < rowsCount; r++) {
+      if (battleGrid[c][r]) {
+        const cx = c * cellWidth + cellWidth / 2;
+        const cy = r * cellHeight + cellHeight / 2;
+        drawStake(ctx, cx, cy);
+      }
+    }
+  }
+  
+  // 4. Cập nhật và vẽ Bè hỏa công
+  ctx.fillStyle = '#FF4500';
+  for (let i = battleRafts.length - 1; i >= 0; i--) {
+    const raft = battleRafts[i];
+    raft.y += raft.speedY;
+    
+    ctx.beginPath();
+    ctx.arc(raft.x, raft.y, raft.radius, 0, Math.PI * 2);
+    ctx.fillStyle = '#8B5A2B';
+    ctx.fill();
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.arc(raft.x + Math.sin(waterOffset)*3, raft.y - 4, raft.radius - 2, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFA500';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(raft.x + Math.cos(waterOffset)*2, raft.y - 8, raft.radius - 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#FF4500';
+    ctx.fill();
+    
+    let hit = false;
+    for (let j = 0; j < battleShips.length; j++) {
+      const ship = battleShips[j];
+      const dx = ship.x - raft.x;
+      const dy = ship.y - raft.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 32) {
+        ship.hp -= 75;
+        ship.underFire = true;
+        hit = true;
+        
+        battleExplosions.push({
+          x: raft.x,
+          y: raft.y,
+          radius: raft.radius,
+          maxRadius: 40,
+          color: '#E50000',
+          life: 25
+        });
+        playFireAttackSound();
+        break;
+      }
+    }
+    
+    if (hit || raft.y > h + 20) {
+      battleRafts.splice(i, 1);
+    }
+  }
+  
+  // 5. Cập nhật và vẽ thuyền chiến Nguyên Mông
+  for (let i = battleShips.length - 1; i >= 0; i--) {
+    const ship = battleShips[i];
+    
+    if (ship.stuckTimer > 0) {
+      ship.stuckTimer--;
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.beginPath();
+      ctx.arc(ship.x + Math.sin(waterOffset)*5, ship.y + ship.height/2 + 5, 8, 0, Math.PI*2);
+      ctx.fill();
+    } else {
+      ship.y += ship.speedY;
+    }
+    
+    const currentCol = Math.floor(ship.x / cellWidth);
+    const currentRow = Math.floor((ship.y + ship.height/2) / cellHeight);
+    if (currentRow >= 1 && currentRow <= 4 && currentCol >= 0 && currentCol < columnsCount) {
+      if (battleGrid[currentCol][currentRow] && ship.stuckTimer <= 0) {
+        ship.stuckTimer = 180;
+        ship.hp -= 50;
+        battleGrid[currentCol][currentRow] = false;
+        playShieldClang();
+        
+        battleExplosions.push({
+          x: ship.x,
+          y: ship.y + ship.height/2,
+          radius: 5,
+          maxRadius: 30,
+          color: '#8B5A2B',
+          life: 15
+        });
+      }
+    }
+    
+    ctx.save();
+    ctx.translate(ship.x, ship.y);
+    
+    ctx.fillStyle = ship.isBoss ? '#A0522D' : '#8B4513';
+    ctx.beginPath();
+    ctx.moveTo(-ship.width/2, -ship.height/2);
+    ctx.lineTo(ship.width/2, -ship.height/2);
+    ctx.lineTo(ship.width/3, ship.height/2);
+    ctx.lineTo(-ship.width/3, ship.height/2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    ctx.fillStyle = '#E5CFA0';
+    ctx.fillRect(-ship.width/3, -ship.height/3, ship.width*2/3, 8);
+    ctx.fillStyle = '#8C1D26';
+    ctx.fillRect(-ship.width/3, -ship.height/3 + 8, ship.width*2/3, 14);
+    
+    if (ship.isBoss) {
+      ctx.fillStyle = '#D4AF37';
+      ctx.beginPath();
+      ctx.moveTo(0, -ship.height/2 - 10);
+      ctx.lineTo(15, -ship.height/2 - 5);
+      ctx.lineTo(0, -ship.height/2);
+      ctx.closePath();
+      ctx.fill();
+    }
+    
+    if (ship.underFire) {
+      ctx.beginPath();
+      ctx.arc(Math.sin(waterOffset)*3, Math.cos(waterOffset)*2 - 10, 6, 0, Math.PI*2);
+      ctx.fillStyle = '#FF4500';
+      ctx.fill();
+    }
+    
+    ctx.restore();
+    
+    const barW = ship.width;
+    const barH = 5;
+    const barX = ship.x - barW/2;
+    const barY = ship.y - ship.height/2 - 10;
+    ctx.fillStyle = '#5A1016';
+    ctx.fillRect(barX, barY, barW, barH);
+    ctx.fillStyle = ship.hp > ship.maxHp * 0.4 ? '#28a745' : '#dc3545';
+    ctx.fillRect(barX, barY, barW * (Math.max(0, ship.hp) / ship.maxHp), barH);
+    ctx.strokeStyle = '#000';
+    ctx.strokeRect(barX, barY, barW, barH);
+    
+    ctx.fillStyle = '#fff';
+    ctx.font = '800 8px Be Vietnam Pro, sans-serif';
+    ctx.shadowColor = '#000';
+    ctx.shadowBlur = 3;
+    ctx.fillText(ship.name, ship.x - 30, barY - 4);
+    ctx.shadowBlur = 0;
+    
+    if (ship.hp <= 0) {
+      battleShips.splice(i, 1);
+      
+      battleExplosions.push({
+        x: ship.x,
+        y: ship.y,
+        radius: 10,
+        maxRadius: 60,
+        color: '#FFA500',
+        life: 30
+      });
+      playWarDrum();
+      
+      if (ship.isBoss) {
+        unlockAchievement('captureGeneral');
+        triggerVictoryBattle(true);
+        return;
+      }
+    }
+    
+    if (ship.y > h + 40) {
+      battleShips.splice(i, 1);
+      if (ship.isBoss) {
+        triggerVictoryBattle(false);
+        return;
+      }
+    }
+  }
+  
+  // 6. Vẽ hiệu ứng nổ
+  for (let i = battleExplosions.length - 1; i >= 0; i--) {
+    const exp = battleExplosions[i];
+    exp.radius += (exp.maxRadius - exp.radius) * 0.15;
+    exp.life--;
+    
+    ctx.beginPath();
+    ctx.arc(exp.x, exp.y, exp.radius, 0, Math.PI * 2);
+    ctx.fillStyle = exp.color;
+    ctx.globalAlpha = exp.life / 30;
+    ctx.fill();
+    ctx.globalAlpha = 1.0;
+    
+    if (exp.life <= 0) {
+      battleExplosions.splice(i, 1);
+    }
+  }
+  
+  if (battleTideState === 'fighting' && battleShips.length === 0) {
+    triggerVictoryBattle(false);
+    return;
+  }
+  
+  battleLoopId = requestAnimationFrame(runBattleLoop);
+}
+
+function drawStake(ctx, cx, cy) {
+  ctx.beginPath();
+  ctx.moveTo(cx - 10, cy + 18);
+  ctx.lineTo(cx - 3, cy - 8);
+  ctx.lineTo(cx + 3, cy - 8);
+  ctx.lineTo(cx + 10, cy + 18);
+  ctx.closePath();
+  ctx.fillStyle = '#8B5A2B';
+  ctx.fill();
+  ctx.stroke();
+  
+  ctx.beginPath();
+  ctx.moveTo(cx - 3, cy - 8);
+  ctx.lineTo(cx, cy - 18);
+  ctx.lineTo(cx + 3, cy - 8);
+  ctx.closePath();
+  ctx.fillStyle = '#aaaaaa';
+  ctx.fill();
+  ctx.stroke();
+}
+
+function triggerVictoryBattle(capturedBoss) {
+  if (battleLoopId) cancelAnimationFrame(battleLoopId);
+  battleTideState = 'victory';
+  
+  playHorn();
+  setTimeout(playGong, 500);
+  spawnConfetti();
+  
+  let title = "ĐẠI THẮNG BẠCH ĐẰNG! ⛵🏆";
+  let desc = "";
+  if (capturedBoss) {
+    desc = `Hào hùng thay! Bạn đã cắm cọc hiểm, thả bè hỏa công thiêu rụi soái hạm giặc và <b>trực tiếp bắt sống Ô Mã Nhi</b> dưới lòng sông Bạch Đằng lịch sử! Chiến tích oai hùng lưu danh vạn cổ!`;
+  } else {
+    desc = `Đại thắng oanh liệt! Tuy Ô Mã Nhi nhanh chân tháo chạy ra biển thoát thân, toàn bộ hạm đội giặc đã va vào bãi cọc nhọn nát vỡ tơi bời, kết thúc vĩnh viễn mưu đồ xâm lược của Mông - Nguyên!`;
+  }
+  
+  app.innerHTML = `
+    <div class="hero">
+      <div class="corner-decor corner-tl"></div>
+      <div class="corner-decor corner-tr"></div>
+      <div class="corner-decor corner-bl"></div>
+      <div class="corner-decor corner-br"></div>
+      <div class="emoji">🏆🔥⛵</div>
+      
+      <div class="hoanh-phi">
+        <span style="font-size: 1.8rem; color: var(--gold-light);">ĐẠI THẮNG!</span>
+      </div>
+      
+      <div class="stone-stele" style="padding: 24px;">
+        <div class="end-tier">${title}</div>
+        <div class="end-msg" style="color:#2f251c; font-weight:500; font-style:italic; line-height:1.6; margin-top:14px;">"${desc}"</div>
+        
+        <div style="margin-top:20px; font-weight:700; color:var(--primary-red-dark);">🏅 Binh Thư Các của bạn đã lưu giữ Ấn chương vinh danh!</div>
+      </div>
+      
+      <div class="btn-row" style="justify-content:center; gap:16px; margin-top:20px;">
+        <button class="btn btn-primary" onclick="location.reload()" style="font-size:1rem; padding:13px 30px;">
+          Chinh Chiến Lại 🔄
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderIntro(){
+  // Khởi tạo hiệu ứng click sóng nước và con trỏ chuột cổ trang
+  initWaterRipples();
+  
+  // Khởi chạy các hạt bụi vàng lấp lánh một lần duy nhất
+  if(!window.sparksInitialized) {
+    initSparks();
+    window.sparksInitialized = true;
+  }
+  
+  app.innerHTML = `
+    <div class="hero">
+      <div class="corner-decor corner-tl"></div>
+      <div class="corner-decor corner-tr"></div>
+      <div class="corner-decor corner-bl"></div>
+      <div class="corner-decor corner-br"></div>
+      <div class="emoji">🐉🏹⚔️</div>
+      <div class="hoanh-phi">
+        <span>SÁT THÁT!</span>
+      </div>
+      <div class="sub" style="font-family:'Playfair Display', serif; font-size:1.22rem; font-weight:700; color:var(--gold-dark); margin-top:2px; margin-bottom:12px;">HÀNH TRÌNH BẠCH ĐẰNG</div>
+      <div class="sub">Hỡi sĩ tử nước Nam! Hãy đồng hành cùng quân dân nhà Trần vượt qua bão táp hiểm nguy, mưu trí dũng mãnh đập tan vó ngựa quân Mông - Nguyên xâm lược!</div>
+      
+      <div class="rules">
+        <h3>📜 Quy Lệ Chinh Chiến:</h3>
+        <li>Vượt qua <b>20 thử thách</b>: Trắc nghiệm, Nối kiến thức, Sắp xếp thứ tự và Câu hỏi mở.</li>
+        <li>Trả lời đúng giúp <b>Thuyền Rồng</b> Đại Việt lướt sóng qua bãi cọc nhọn Bạch Đằng lịch sử.</li>
+        <li>Sau mỗi thử thách đúng, hãy đọc <b>"Sách Sử Ghi Nhớ"</b> để thấu hiểu câu chuyện anh hùng của dân tộc.</li>
+        <li>Sắp xếp và phán đoán khéo léo để nhận danh hiệu hào hùng khi cập bến chiến thắng!</li>
+      </div>
+      
+      <div class="btn-row" style="justify-content:center; gap:16px;">
+        <button class="btn btn-primary" id="startBtn" style="font-size:1.05rem; padding:14px 36px;">
+          Bắt đầu chinh chiến ⛵
+        </button>
+      </div>
+    </div>
+  `;
+  
+  // Trạng thái Chibi ban đầu ẩn cho màn hình chào
+  document.getElementById('startBtn').onclick = ()=>{
+    ensureAudio();
+    playHorn();
+    idx=0;
+    score=0;
+    solved.fill(false);
+    
+    // Reset Hào khí và Kế sách
+    morale = 50;
+    isMoraleBoost = false;
+    strategies.shield.available = true;
+    strategies.shield.active = false;
+    strategies.half.available = true;
+    strategies.hint.available = true;
+    
+    // Reset tính năng mới
+    currentStreak = 0;
+    maxStreak = 0;
+    warDiary = [];
+    stopQuestionTimer();
+    clearInterval(quoteRotateInterval);
+    
+    renderQuestion();
+  };
+}
+
+function renderTopbar(){
+  const total = QUESTIONS.length;
+  const pct = (idx/(total-1))*100;
+  const doneCount = solved.filter(Boolean).length;
+  
+  let stakes = '';
+  for(let i=0;i<total;i++){
+    stakes += `<div class="stake ${solved[i]?'done':''}" style="left:${(i/(total-1))*100}%"></div>`;
+  }
+  
+  return `
+    <div class="topbar">
+      <div class="topbar-row">
+        <div class="topbar-title">Ải Thứ ${idx+1} / ${total}</div>
+        <div class="score-pill">🏅 ${doneCount} / ${total} Chiến Tích</div>
+      </div>
+      
+      <!-- Chỉ số Hào Khí Đông A -->
+      <div class="topbar-row" style="margin-top:8px; margin-bottom:8px;">
+        <div class="morale-label">🔥 Hào Khí Đông A:</div>
+        <div class="morale-track">
+          <div class="morale-bar-fill" id="moraleFill" style="width:${morale}%">
+            <div class="morale-flame"></div>
+          </div>
+        </div>
+        <div class="morale-value" id="moraleVal">${morale}%</div>
+      </div>
+      
+      <div class="river-container">
+        <!-- Nền sông được lướt sóng -->
+        <div class="river-fill-bg" style="width:${pct}%"></div>
+        <svg class="river-svg" viewBox="0 0 500 46" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1A5470" stop-opacity="0.1" />
+              <stop offset="50%" stop-color="#2C789E" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#1A5470" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="500" height="46" fill="url(#riverGrad)"/>
+          <!-- Đường làn cọc sông -->
+          <line x1="0" y1="36" x2="500" y2="36" stroke="rgba(212,175,55,0.25)" stroke-width="1.5" stroke-dasharray="6, 6"/>
+        </svg>
+        <div class="stakes">${stakes}</div>
+        <div class="dragon-boat" id="dragonBoat" style="left:${pct}%">
+          <svg viewBox="0 0 64 64" width="42" height="42">
+            <!-- Sóng nước tạo bọt lăn tăn cuộn dưới chân thuyền -->
+            <path class="boat-wave" d="M 4 41 Q 16 45 28 41 T 60 41" stroke="#FDF6E2" stroke-width="1.8" fill="none" opacity="0.85" stroke-linecap="round" stroke-dasharray="8, 4"/>
+            <!-- Thuyền rồng gỗ cổ kính Đại Việt -->
+            <path d="M 6 36 C 12 43, 50 43, 54 36 C 56 33, 59 27, 61 22 C 57 30, 52 33, 44 33 L 16 33 C 9 33, 7 30, 6 36 Z" fill="#8C1D26" stroke="#D4AF37" stroke-width="1.2" />
+            <path d="M 52 36 C 54 36, 58 39, 60 36 C 62 33, 60 27, 58 25 C 56 27, 54 25, 52 27 C 51 29, 51 33, 52 36 Z" fill="#D4AF37" />
+            <circle cx="56" cy="29" r="1.5" fill="#000"/>
+            <polygon points="26,12 39,17 26,22" fill="#D4AF37" stroke="#8C1D26" stroke-width="1" />
+            <line x1="26" y1="33" x2="26" y2="10" stroke="#5A1016" stroke-width="1.8" />
+            <line x1="18" y1="38" x2="14" y2="44" stroke="#D4AF37" stroke-width="1.2" />
+            <line x1="28" y1="38" x2="24" y2="44" stroke="#D4AF37" stroke-width="1.2" />
+            <line x1="38" y1="38" x2="34" y2="44" stroke="#D4AF37" stroke-width="1.2" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function cardShell(innerHtml){
+  return `
+    <div class="scroll-wrap">
+      <div class="scroll-roller"></div>
+      <div class="card">
+        <!-- Khung hoa văn Đông Sơn vây quanh -->
+        <div class="card-border-motif"></div>
+        <div class="corner-decor corner-tl"></div>
+        <div class="corner-decor corner-tr"></div>
+        <div class="corner-decor corner-bl"></div>
+        <div class="corner-decor corner-br"></div>
+        <div class="sat-that-stamp" id="satThatStamp"></div>
+        ${innerHtml}
+      </div>
+      <div class="scroll-roller"></div>
+    </div>
+  `;
+}
+
+/* ============ RENDER QUESTION ENGINE ============ */
+function renderQuestion(){
+  const q = QUESTIONS[idx];
+  
+  // Khởi tạo phần Companion Tướng Quân nếu chưa có trong DOM
+  let companionHTML = '';
+  const existingCompBox = document.getElementById('companionBox');
+  if (!existingCompBox) {
+    companionHTML = `
+      <div class="companion-box" id="companionBox">
+        <div class="chibi-avatar" id="chibiAvatar"></div>
+        <div class="chibi-bubble">
+          <div class="chibi-title">🛡️ Trần Quốc Toản Tướng Quân:</div>
+          <div class="chibi-text" id="chibiText"></div>
+        </div>
+      </div>
+    `;
+  } else {
+    existingCompBox.style.display = ''; // Restore companion box display
+  }
+  
+  // Reset trạng thái kích hoạt lá chắn nếu chuyển câu hỏi khác
+  if (strategies.shield.active) {
+    strategies.shield.active = false;
+  }
+  
+  let body = `
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div class="q-counter" style="margin:0;">Ải ${idx+1}/${QUESTIONS.length}</div>
+      <div id="questionTimer" style="font-size:0.82rem;font-family:'Playfair Display',serif;">⏳ <span style="color:#1E503F;font-weight:800;">30s</span></div>
+      <div id="streakDisplay"></div>
+    </div>
+    <!-- Thanh thời gian màu động -->
+    <div style="height:5px;border-radius:3px;background:var(--paper-line);overflow:hidden;margin-bottom:10px;">
+      <div id="timerBar" style="height:100%;width:100%;background:linear-gradient(90deg,#1E503F,#2ecc71);transition:width 0.9s linear;"></div>
+    </div>
+    <div class="q-type">${TYPE_LABEL[q.type]}</div>
+    <div class="q-text">${q.q}</div>
+    
+    <!-- Hàng kế sách quân sư hỗ trợ tương tác -->
+    <div class="strategy-row">
+      <button class="strategy-btn" id="stratShield" onclick="useStrategy('shield')" title="Vườn Không Nhà Trống - Chống đỡ 1 lần trả lời sai">🛡️ Lá Chắn</button>
+      <button class="strategy-btn" id="stratHalf" onclick="useStrategy('half')" title="Hỏa Công Vân Đồn - Loại bỏ 2 đáp án sai">🔥 Hỏa Công</button>
+      <button class="strategy-btn" id="stratHint" onclick="useStrategy('hint')" title="Nhử Địch Bãi Cọc - Nhận gợi ý trực tiếp">⛵ Nhử Địch</button>
+    </div>
+    
+    <div id="qBody"></div>
+    <div class="feedback" id="feedback"></div>
+    <div id="wisdomArea"></div>
+    <div class="btn-row" id="btnRow"></div>
+    
+    <!-- Danh ngôn lịch sử xoay vòng -->
+    <div id="historicalQuote" style="margin-top:14px;padding:12px 14px;background:rgba(212,175,55,0.08);border-left:3px solid var(--gold-royal);border-radius:0 8px 8px 0;text-align:left;min-height:50px;transition:opacity 0.3s ease;"></div>
+  `;
+  
+  if (companionHTML) {
+    app.innerHTML = companionHTML + renderTopbar() + cardShell(body);
+  } else {
+    // Chỉ cập nhật phần Topbar và Card để tránh làm gián đoạn Companion
+    const topbarEl = document.querySelector('.topbar');
+    const cardEl = document.querySelector('.card');
+    if (topbarEl && cardEl) {
+      topbarEl.outerHTML = renderTopbar();
+      cardEl.className = 'card' + (isMoraleBoost ? ' morale-boost-active' : '');
+      cardEl.innerHTML = `
+        <div class="card-border-motif"></div>
+        <div class="corner-decor corner-tl"></div>
+        <div class="corner-decor corner-tr"></div>
+        <div class="corner-decor corner-bl"></div>
+        <div class="corner-decor corner-br"></div>
+        <div class="sat-that-stamp" id="satThatStamp"></div>
+        ${body}
+      `;
+    } else {
+      app.innerHTML = renderTopbar() + cardShell(body);
+    }
+  }
+
+  // Cập nhật lại trạng thái hiển thị của các nút kế sách
+  updateStrategiesUI();
+
+  // Cập nhật Companion đang suy nghĩ
+  updateCompanion('intro', pick(GENERAL_QUOTES.thinking));
+
+  const qBody = document.getElementById('qBody');
+  if(q.type==='mc') renderMC(q, qBody);
+  else if(q.type==='match') renderMatch(q, qBody);
+  else if(q.type==='order') renderOrder(q, qBody);
+  else if(q.type==='open') renderOpen(q, qBody);
+  
+  // Khởi động timer, danh ngôn, và cập nhật streak UI
+  startQuestionTimer();
+  startQuoteRotation();
+  updateStreakUI();
+}
+
+function showFeedback(ok, customMsg){
+  const fb = document.getElementById('feedback');
+  if (!fb) return;
+  fb.className = 'feedback show ' + (ok?'ok':'bad');
+  fb.innerHTML = customMsg || (ok ? pick(CORRECT_PHRASES) : pick(WRONG_PHRASES));
+}
+
+function markSolved(){
+  if(!solved[idx]){
+    solved[idx]=true;
+    score++;
+    
+    // Tăng Hào Khí Đông A
+    morale = Math.min(100, morale + 15);
+  }
+  
+  // Phát âm thanh kiếm va chạm hoặc trống trận thành công
+  playSwordClash();
+  setTimeout(playWarDrum, 150);
+  spawnConfetti();
+  
+  // Kiểm tra trạng thái Hào Khí Quyết Chiến
+  if (morale === 100 && !isMoraleBoost) {
+    isMoraleBoost = true;
+    setTimeout(() => {
+      playHorn();
+      spawnConfetti();
+      updateCompanion('correct', '🔥 HÀO KHÍ ĐÔNG A CỰC ĐẠI! Toàn quân đồng lòng QUYẾT CHIẾN SÁT THÁT! Thuyền rồng Đại Việt lướt băng băng qua bãi hiểm cọc nhọn!');
+      const cardEl = document.querySelector('.card');
+      if (cardEl) cardEl.classList.add('morale-boost-active');
+    }, 300);
+  }
+  
+  // Hiện đóng dấu "Sát Thát" cực ngầu
+  const stamp = document.getElementById('satThatStamp');
+  if (stamp) {
+    stamp.classList.add('stamped');
+  }
+  
+  // Cập nhật Companion vui mừng
+  updateCompanion('correct', pick(GENERAL_QUOTES.correct));
+  
+  showFeedback(true);
+  
+  // Hiển thị phần Sách Sử Ghi Nhớ
+  const q = QUESTIONS[idx];
+  const wisdomArea = document.getElementById('wisdomArea');
+  if (wisdomArea && q.story) {
+    wisdomArea.innerHTML = `
+      <div class="wisdom-scroll">
+        <div class="wisdom-text">${q.story}</div>
+      </div>
+    `;
+  }
+  
+  const row = document.getElementById('btnRow');
+  const isLast = idx === QUESTIONS.length-1;
+  row.innerHTML = `<button class="btn btn-primary" id="nextBtn">${isLast?'Xem kết quả Đại Thắng 🏆':'Tiến Lên Ải Tiếp ➜'}</button>`;
+  
+  document.getElementById('nextBtn').onclick = ()=>{
+    if(isLast){
+      renderEnd();
+    } else {
+      idx++;
+      renderQuestion();
+    }
+  };
+  
+  // Cập nhật lại bãi cọc sông Bạch Đằng sau khi hoàn thành
+  const topbar = document.querySelector('.topbar');
+  if (topbar) {
+    topbar.outerHTML = renderTopbar();
+  }
+}
+
+/* Centralized Wrong Answer Handler */
+function handleWrongAnswer() {
+  if (strategies.shield.active) {
+    strategies.shield.active = false;
+    strategies.shield.available = false;
+    playShieldClang();
+    updateCompanion('correct', '🛡️ Sách lược Lá Chắn "Vườn Không Nhà Trống" đã bảo toàn lực lượng của ta! Hãy cân nhắc chọn lại đáp án.');
+    showFeedback(true, "🛡️ Lá chắn đã ngăn chặn đòn tấn công của địch! Bạn được phép chọn lại phương án khác.");
+    updateStrategiesUI();
+    
+    // Mở khóa Ấn chương Thiết Vệ Đại Việt
+    unlockAchievement('guardian');
+    
+    return true; // Shield blocked it
+  }
+  
+  // Normal wrong answer logic
+  playBuzzSound();
+  morale = Math.max(0, morale - 10);
+  if (morale < 80 && isMoraleBoost) {
+    isMoraleBoost = false;
+    const cardEl = document.querySelector('.card');
+    if (cardEl) cardEl.classList.remove('morale-boost-active');
+  }
+  const topbar = document.querySelector('.topbar');
+  if (topbar) {
+    topbar.outerHTML = renderTopbar();
+  }
+  return false;
+}
+
+/* ---------- TRẮC NGHIỆM ---------- */
+function renderMC(q, container){
+  container.innerHTML = `<div class="options">${q.options.map((o,i)=>`<button class="opt-btn" data-i="${i}">${o}</button>`).join('')}</div>`;
+  const buttons = [...container.querySelectorAll('.opt-btn')];
+  buttons.forEach((btn, index)=>{
+    // Hiệu ứng xuất hiện so le (stagger) cho các phím trắc nghiệm
+    btn.style.opacity = 0;
+    btn.style.transform = 'translateY(10px)';
+    setTimeout(() => {
+      btn.style.transition = 'all 0.25s ease';
+      btn.style.opacity = 1;
+      btn.style.transform = 'translateY(0)';
+    }, index * 80);
+
+    btn.onclick = ()=>{
+      const i = Number(btn.dataset.i);
+      if(i === q.correct){
+        buttons.forEach(b=>b.disabled=true);
+        btn.classList.add('correct');
+        markSolved();
+      } else {
+        if (handleWrongAnswer()) {
+          return;
+        }
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        updateCompanion('wrong', pick(GENERAL_QUOTES.wrong));
+        showFeedback(false);
+        setTimeout(()=>btn.classList.remove('wrong'), 400);
+      }
+    };
+  });
+}
+
+/* ---------- NỐI KIẾN THỨC ---------- */
+function renderMatch(q, container){
+  const leftItems = q.pairs.map((p,i)=>({key:i, text:p.left}));
+  const rightItems = shuffle(q.pairs.map((p,i)=>({key:i, text:p.right})));
+  
+  container.innerHTML = `
+    <div class="match-cols">
+      <div class="match-col" id="colLeft">${leftItems.map(it=>`<div class="match-item" data-key="${it.key}">${it.text}</div>`).join('')}</div>
+      <div class="match-col" id="colRight">${rightItems.map(it=>`<div class="match-item" data-key="${it.key}">${it.text}</div>`).join('')}</div>
+    </div>
+  `;
+  let selectedLeft = null;
+  let matchedCount = 0;
+  const leftEls = [...container.querySelectorAll('#colLeft .match-item')];
+  const rightEls = [...container.querySelectorAll('#colRight .match-item')];
+
+  leftEls.forEach(el=>{
+    el.onclick = ()=>{
+      if(el.classList.contains('matched')) return;
+      playSwordClash();
+      leftEls.forEach(e=>e.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedLeft = el;
+    };
+  });
+  
+  rightEls.forEach(el=>{
+    el.onclick = ()=>{
+      if(el.classList.contains('matched') || !selectedLeft) return;
+      const ok = selectedLeft.dataset.key === el.dataset.key;
+      if(ok){
+        selectedLeft.classList.remove('selected');
+        selectedLeft.classList.add('matched');
+        el.classList.add('matched');
+        selectedLeft = null;
+        matchedCount++;
+        playSwordClash();
+        if(matchedCount === q.pairs.length){
+          markSolved();
+        }
+      } else {
+        if (handleWrongAnswer()) {
+          if (selectedLeft) {
+            selectedLeft.classList.remove('selected');
+          }
+          selectedLeft = null;
+          return;
+        }
+        el.classList.add('wrongflash');
+        selectedLeft.classList.add('wrongflash');
+        updateCompanion('wrong', pick(GENERAL_QUOTES.wrong));
+        showFeedback(false);
+        setTimeout(()=>{
+          el.classList.remove('wrongflash');
+          if (selectedLeft) {
+            selectedLeft.classList.remove('wrongflash','selected');
+          }
+          selectedLeft = null;
+        }, 450);
+      }
+    };
+  });
+}
+
+/* ---------- SẮP XẾP THỨ TỰ ---------- */
+function renderOrder(q, container){
+  const shuffled = shuffle(q.items.map((t,i)=>({key:i, text:t})));
+  let sequence = [];
+
+  container.innerHTML = `
+    <div class="order-slots" id="slots"></div>
+    <div class="order-pool" id="pool"></div>
+    <div style="text-align:right;"><button class="btn btn-gold" id="checkOrderBtn" disabled>Kiểm tra mưu trận ✔</button></div>
+  `;
+  const slotsEl = container.querySelector('#slots');
+  const poolEl = container.querySelector('#pool');
+  const checkBtn = container.querySelector('#checkOrderBtn');
+
+  function renderSlots(){
+    slotsEl.innerHTML = q.items.map((_,i)=>{
+      const item = sequence[i];
+      return `<div class="order-slot ${item?'filled':''}" data-slot="${i}">
+        <span class="num">${i+1}</span><span>${item ? item.text : '— chạm thẻ phía dưới để đưa vào trận —'}</span>
+      </div>`;
+    }).join('');
+    
+    [...slotsEl.querySelectorAll('.order-slot.filled')].forEach(el=>{
+      el.onclick = () => {
+        const i = Number(el.dataset.slot);
+        const removed = sequence[i];
+        playSwordClash();
+        sequence[i] = null;
+        sequence = sequence.filter(x=>x!==null);
+        renderAll();
+      };
+    });
+    checkBtn.disabled = sequence.length !== q.items.length;
+  }
+  
+  function renderPool(){
+    const used = new Set(sequence.map(s=>s.key));
+    poolEl.innerHTML = shuffled.filter(it=>!used.has(it.key)).map(it=>`<div class="order-chip" data-key="${it.key}">${it.text}</div>`).join('');
+    
+    [...poolEl.querySelectorAll('.order-chip')].forEach(chip=>{
+      chip.onclick = ()=>{
+        const key = Number(chip.dataset.key);
+        const item = shuffled.find(x=>x.key===key);
+        playSwordClash();
+        sequence.push(item);
+        renderAll();
+      };
+    });
+  }
+  
+  function renderAll(){ renderSlots(); renderPool(); }
+  renderAll();
+
+  checkBtn.onclick = ()=>{
+    const correct = sequence.every((it,i)=>it.key===i);
+    if(correct){
+      slotsEl.classList.add('correctflash');
+      markSolved();
+      checkBtn.disabled = true;
+    } else {
+      if (handleWrongAnswer()) {
+        slotsEl.classList.remove('wrongflash');
+        return;
+      }
+      slotsEl.classList.add('wrongflash');
+      updateCompanion('wrong', pick(GENERAL_QUOTES.wrong));
+      showFeedback(false);
+      setTimeout(()=>{
+        slotsEl.classList.remove('wrongflash');
+        sequence = [];
+        renderAll();
+      }, 500);
+    }
+  };
+}
+
+/* ---------- CÂU HỎI MỞ ---------- */
+function renderOpen(q, container){
+  container.innerHTML = `
+    <textarea class="open-input" id="openInput" placeholder="${q.reflective ? 'Học sinh viết suy nghĩ, cảm tưởng vào đây...' : 'Nhập câu trả lời của em...'}" default></textarea>
+    ${q.hint ? `<div style="font-size:0.82rem; color:var(--ink-soft); font-weight:600; margin-top:8px; display:flex; align-items:center; gap:4px;" id="hintArea">💡 Gợi ý: bấm "Kiểm tra" 2 lần nếu chưa biết đáp án để ta gợi ý nhé.</div>` : ''}
+    <div style="text-align:right; margin-top:14px;"><button class="btn btn-gold" id="checkOpenBtn">Kiểm tra ✔</button></div>
+  `;
+  const input = container.querySelector('#openInput');
+  const btn = container.querySelector('#checkOpenBtn');
+  let tries = 0;
+
+  btn.onclick = ()=>{
+    const val = input.value.trim();
+    if(!val){
+      input.classList.add('wrongflash');
+      showFeedback(false, '✏️ Hỡi sĩ tử, hãy viết câu trả lời trước khi kiểm tra nhé!');
+      setTimeout(()=>input.classList.remove('wrongflash'), 400);
+      return;
+    }
+    if(q.reflective){
+      input.classList.add('correctflash');
+      input.disabled = true;
+      btn.disabled = true;
+      markSolved();
+      return;
+    }
+    const norm = normalize(val);
+    const ok = q.accept.some(a => norm.includes(normalize(a)));
+    if(ok){
+      input.classList.add('correctflash');
+      input.disabled = true;
+      btn.disabled = true;
+      markSolved();
+    } else {
+      if (handleWrongAnswer()) {
+        input.classList.remove('wrongflash');
+        return;
+      }
+      tries++;
+      input.classList.add('wrongflash');
+      updateCompanion('wrong', pick(GENERAL_QUOTES.wrong));
+      
+      let msg = null;
+      if (tries >= 2 && q.hint) {
+        msg = '💡 Gợi ý của tướng quân: ' + q.hint;
+        const hintArea = document.getElementById('hintArea');
+        if (hintArea) hintArea.innerHTML = '💡 ' + q.hint;
+      }
+      showFeedback(false, msg);
+      setTimeout(()=>input.classList.remove('wrongflash'), 400);
+    }
+  };
+}
+
+/* ============ KẾT THÚC CHINH CHIẾN ============ */
+function renderEnd(){
+  const total = QUESTIONS.length;
+  const pct = Math.round((score/total)*100);
+  
+  // Kiểm tra mở khóa các Ấn chương cuối game
+  if (morale === 100) {
+    unlockAchievement('satThatStamp');
+  }
+  if (score >= 18) {
+    unlockAchievement('dongAHero');
+  }
+  
+  playHorn();
+  setTimeout(playGong, 600);
+  
+  let tier, msg, emoji;
+  if(score >= 18){
+    tier='🏆 Anh Hùng Bạch Đằng Vạn Cổ';
+    msg='Bản lĩnh và mưu lược kiệt xuất! Nhà ngươi nắm lịch sử vững như bàn thạch, xứng đáng đứng vào hàng ngũ những danh tướng lưu danh ngàn thu!';
+    emoji='👑';
+  } else if(score >= 14){
+    tier='🥇 Dũng Tướng Hào Kiệt Nhà Trần';
+    msg='Tuyệt vời! Kiến thức sâu rộng, khí thế anh dũng của nhà ngươi đã góp công lớn giải phóng giang sơn Đại Việt khỏi gông cùm xâm lược.';
+    emoji='⚔️';
+  } else if(score >= 8){
+    tier='🥈 Nghĩa Binh Kiên Cường Quả Cảm';
+    msg='Khá lắm! Sự kiên cường đã giúp nhà ngươi tiến sâu vào trận chiến. Chỉ cần rèn luyện thêm chút nữa sẽ sớm thành Anh Hùng Bạch Đằng.';
+    emoji='🛡️';
+  } else {
+    tier='🌱 Tân Binh Tập Sự Đông A';
+    msg='Không sao cả! Binh gia thắng bại là chuyện thường. Hãy cùng ta rèn binh luyện võ và chơi lại để thấu suốt trang sử vàng của dân tộc!';
+    emoji='📖';
+  }
+
+  // Ẩn Companion khi kết thúc để hiển thị bảng điểm lớn
+  const compBox = document.getElementById('companionBox');
+  if (compBox) compBox.style.display = 'none';
+
+  // Tính toán tài nguyên Kỳ Trận Bạch Đằng
+  const stakes = score;
+  const rafts = Math.floor(score / 4) + 1;
+  const arrows = Math.floor(score / 2) + 2;
+
+  // Lắp ráp các Huân chương đã mở khóa hiển thị dưới bảng điểm
+  let medalsHTML = '';
+  for (let key in achievements) {
+    const ach = achievements[key];
+    const statusClass = ach.unlocked ? 'unlocked' : '';
+    medalsHTML += `
+      <div class="medal-stamp ${statusClass}" style="width:48px; height:48px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <span class="medal-emoji" style="font-size:1.1rem;">${ach.emoji}</span>
+        <span class="medal-title-abbr" style="font-size:0.35rem; margin-top:-3px;">${ach.abbr}</span>
+        <span class="tooltip-text" style="bottom:120%;"><b>${ach.title}</b><br>${ach.desc}<br>Trạng thái: <b>${ach.unlocked ? 'Đã mở khóa ✔' : 'Đang khóa 🔒'}</b></span>
+      </div>
+    `;
+  }
+
+  app.innerHTML = `
+    <div class="hero">
+      <div class="corner-decor corner-tl"></div>
+      <div class="corner-decor corner-tr"></div>
+      <div class="corner-decor corner-bl"></div>
+      <div class="corner-decor corner-br"></div>
+      <div class="emoji">${emoji}</div>
+      <div class="hoanh-phi">
+        <span style="font-size: 1.8rem; color: var(--gold-light);">ĐẠI THẮNG!</span>
+      </div>
+      
+      <div class="stone-stele" style="padding: 20px;">
+        <div class="end-score" style="margin-top:0; font-size: 2.2rem;">${score} / ${total}</div>
+        <div class="end-tier" style="font-size: 1.1rem; margin-top:2px;">${tier}</div>
+        <div class="end-msg" style="color:#2f251c; font-weight:500; font-style:italic; line-height:1.5; font-size:0.85rem; margin-top:8px;">"${msg}"</div>
+        <div style="font-size:0.85rem; color:#4a3c2e; font-weight:700; margin-top:10px;">
+          Tỉ lệ chính xác: <span style="color:var(--primary-red); font-size:1.15rem; font-family:'Playfair Display', serif;">${pct}%</span>
+        </div>
+        
+        <!-- Hiển thị tài nguyên thu được cho Kỳ Trận -->
+        <div style="margin-top: 14px; border-top: 1px dashed var(--gold-royal); padding-top: 10px;">
+          <div style="font-family:'Playfair Display', serif; font-size:0.8rem; font-weight:800; color:var(--primary-red-dark); margin-bottom:6px;">⚔️ TÀI NGUYÊN QUÂN SỰ TÍCH LŨY ĐƯỢC:</div>
+          <div style="display:flex; justify-content:center; gap:14px; font-size:0.82rem; font-weight:700;">
+            <span>🪵 Cọc gỗ Bạch Đằng: <b style="color:var(--primary-red); font-size:1rem;">${stakes}</b></span>
+            <span>🔥 Bè hỏa công: <b style="color:var(--primary-red); font-size:1rem;">${rafts}</b></span>
+            <span>🏹 Cung tên lửa: <b style="color:var(--primary-red); font-size:1rem;">${arrows}</b></span>
+          </div>
+        </div>
+
+        <!-- Trưng bày Ấn chương trong màn kết thúc -->
+        <div style="margin-top: 14px; border-top: 1px dashed var(--gold-royal); padding-top: 10px;">
+          <div style="font-family:'Playfair Display', serif; font-size:0.8rem; font-weight:800; color:var(--gold-dark); margin-bottom:4px;">🏅 ẤN CHƯƠNG CHIẾN TÍCH ĐẠT ĐƯỢC:</div>
+          <div class="achievements-gallery" style="margin: 6px 0; gap: 8px;">
+            ${medalsHTML}
+          </div>
+        </div>
+      </div>
+      
+      <div class="btn-row" style="justify-content:center; gap: 14px; margin-top: 15px; flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="replayBtn" style="font-size:0.9rem; padding:11px 22px;">
+          Chinh chiến lại 🔄
+        </button>
+        <button class="btn btn-primary" id="startBattleBtn" style="font-size:0.9rem; padding:11px 22px;">
+          Chỉ Huy Kỳ Trận ⛵⚔️
+        </button>
+      </div>
+    </div>
+  `;
+  
+  spawnConfetti();
+  setTimeout(spawnConfetti, 400);
+  
+  document.getElementById('replayBtn').onclick = () => {
+    ensureAudio();
+    playWarDrum();
+    if (compBox) compBox.style.display = '';
+    renderIntro();
+  };
+  
+  document.getElementById('startBattleBtn').onclick = () => {
+    ensureAudio();
+    playWarDrum();
+    initBattleGame();
+  };
+}
+
+/* ============ KHỞI TẠO GAME ============ */
+
+/* ======================================================
+   TÍNH NĂNG 1: BỘ ĐẾM THỜI GIAN PER CÂU + BONUS TỐC ĐỘ
+   ====================================================== */
+let questionTimer = null;
+let questionTimeLeft = 30;
+let questionTimerEl = null;
+const TIME_LIMIT = 30;
+
+function startQuestionTimer() {
+  clearInterval(questionTimer);
+  questionTimeLeft = TIME_LIMIT;
+  updateTimerDisplay();
+  questionTimer = setInterval(() => {
+    questionTimeLeft--;
+    updateTimerDisplay();
+    if (questionTimeLeft <= 0) {
+      clearInterval(questionTimer);
+      // Hết giờ: không xử lý tự động, chờ người chơi
+    }
+  }, 1000);
+}
+
+function stopQuestionTimer() {
+  clearInterval(questionTimer);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('questionTimer');
+  if (!el) return;
+  const pct = questionTimeLeft / TIME_LIMIT;
+  const color = pct > 0.5 ? '#1E503F' : pct > 0.25 ? '#AA820A' : '#8C1D26';
+  el.innerHTML = `⏳ <span style="color:${color}; font-weight:800;">${questionTimeLeft}s</span>`;
+  // Cập nhật thanh thời gian
+  const bar = document.getElementById('timerBar');
+  if (bar) {
+    bar.style.width = (pct * 100) + '%';
+    bar.style.background = pct > 0.5
+      ? 'linear-gradient(90deg,#1E503F,#2ecc71)' 
+      : pct > 0.25 
+        ? 'linear-gradient(90deg,#AA820A,#f39c12)'
+        : 'linear-gradient(90deg,#8C1D26,#e74c3c)';
+  }
+}
+
+function getTimeBonus() {
+  if (questionTimeLeft >= 25) return 3;
+  if (questionTimeLeft >= 18) return 2;
+  if (questionTimeLeft >= 10) return 1;
+  return 0;
+}
+
+/* ======================================================
+   TÍNH NĂNG 2: CHUỖI COMBO LỬA (STREAK SYSTEM)
+   ====================================================== */
+let currentStreak = 0;
+let maxStreak = 0;
+let streakBonus = 0;
+
+function updateStreakUI() {
+  const el = document.getElementById('streakDisplay');
+  if (!el) return;
+  if (currentStreak <= 1) {
+    el.innerHTML = '';
+    return;
+  }
+  const flames = '🔥'.repeat(Math.min(currentStreak, 5));
+  el.innerHTML = `
+    <div style="display:inline-flex; align-items:center; gap:5px; background:linear-gradient(135deg,#8C1D26,#D4AF37); color:#FDF6E2; padding:4px 12px; border-radius:999px; font-weight:800; font-size:0.78rem; animation:pulseStamp 0.6s ease;">
+      ${flames} COMBO x${currentStreak}!
+    </div>
+  `;
+}
+
+function showStreakBreak() {
+  if (currentStreak >= 3) {
+    const pop = document.createElement('div');
+    pop.style.cssText = `position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);
+      font-size:1.8rem;font-weight:900;color:#8C1D26;text-shadow:0 0 20px rgba(212,175,55,0.8);
+      z-index:99998;animation:fadeIn 0.3s ease;pointer-events:none;font-family:'Playfair Display',serif;`;
+    pop.textContent = `💔 Chuỗi x${currentStreak} bị cắt!`;
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 1500);
+  }
+}
+
+function showComboPopup(streak) {
+  if (streak < 2) return;
+  const msgs = {
+    2: '⚔️ Liên hoàn tấn công!', 3: '🔥 Tam thế hỏa công!', 
+    4: '🐉 Tứ hướng thần uy!', 5: '👑 NGŨ HỔNG TƯỚNG QUÂN!'
+  };
+  const pop = document.createElement('div');
+  pop.style.cssText = `position:fixed;top:35%;left:50%;transform:translate(-50%,-50%) scale(0);
+    font-size:${streak >= 5 ? 2.2 : 1.6}rem;font-weight:900;color:#D4AF37;
+    text-shadow:2px 2px 0 #5A1016,0 0 30px rgba(212,175,55,0.9);
+    z-index:99999;animation:comboPopAnim 0.9s ease forwards;pointer-events:none;
+    font-family:'Playfair Display',serif;text-align:center;`;
+  pop.textContent = msgs[Math.min(streak, 5)] || `🌟 x${streak} LIÊN HOÀN!`;
+  document.body.appendChild(pop);
+  
+  // Thêm keyframe nếu chưa có
+  if (!document.getElementById('comboStyle')) {
+    const s = document.createElement('style');
+    s.id = 'comboStyle';
+    s.textContent = `@keyframes comboPopAnim{0%{transform:translate(-50%,-50%) scale(0) rotate(-10deg);opacity:0}40%{transform:translate(-50%,-50%) scale(1.2) rotate(3deg);opacity:1}70%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}100%{transform:translate(-50%,-50%) scale(0.8) rotate(0deg);opacity:0}}`;
+    document.head.appendChild(s);
+  }
+  setTimeout(() => pop.remove(), 900);
+}
+
+/* ======================================================
+   TÍNH NĂNG 3: NHẬT KÝ CHIẾN DỊCH (WAR DIARY)
+   ====================================================== */
+let warDiary = [];
+
+function addDiaryEntry(qIndex, correct, timeTaken, timeBonus, streakAtTime) {
+  const q = QUESTIONS[qIndex];
+  warDiary.push({
+    qIndex,
+    qText: q.q.substring(0, 55) + (q.q.length > 55 ? '...' : ''),
+    type: q.type,
+    correct,
+    timeTaken,
+    timeBonus,
+    streak: streakAtTime
+  });
+}
+
+function renderWarDiary() {
+  if (warDiary.length === 0) return '<div style="text-align:center;color:var(--ink-soft);padding:20px;">Chưa có dữ liệu chiến dịch.</div>';
+  let html = `
+    <div style="font-size:0.8rem;color:var(--ink-soft);margin-bottom:10px;text-align:center;">
+      📊 Tổng ${warDiary.length} câu — Đúng: <b style="color:#1E503F">${warDiary.filter(e=>e.correct).length}</b> | Sai: <b style="color:#8C1D26">${warDiary.filter(e=>!e.correct).length}</b> | Chuỗi dài nhất: <b style="color:#D4AF37">x${maxStreak}</b>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;">
+  `;
+  warDiary.forEach((e, i) => {
+    const icon = e.correct ? '✅' : '❌';
+    const typeIcon = { mc:'📝', match:'🔗', order:'🔢', open:'✍️' }[e.type] || '📝';
+    const bonusTag = e.timeBonus > 0 ? `<span style="background:#D4AF37;color:#3e2603;padding:1px 6px;border-radius:4px;font-size:0.7rem;margin-left:4px;">+${e.timeBonus} TỐC ĐỘ</span>` : '';
+    const streakTag = e.streak >= 2 ? `<span style="background:#8C1D26;color:#FDF6E2;padding:1px 6px;border-radius:4px;font-size:0.7rem;margin-left:4px;">🔥x${e.streak}</span>` : '';
+    html += `
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:${e.correct ? 'rgba(30,80,63,0.06)' : 'rgba(140,29,38,0.06)'};border-radius:8px;border-left:3px solid ${e.correct ? '#1E503F' : '#8C1D26'};">
+        <span style="font-size:1.1rem;flex-shrink:0;">${icon}</span>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.75rem;font-weight:700;color:var(--ink-dark);line-height:1.3;">${typeIcon} C${i+1}: ${e.qText}</div>
+          <div style="font-size:0.72rem;color:var(--ink-soft);margin-top:2px;">⏱️ ${TIME_LIMIT - e.timeTaken}s còn lại${bonusTag}${streakTag}</div>
+        </div>
+      </div>
+    `;
+  });
+  html += '</div>';
+  return html;
+}
+
+/* ======================================================
+   TÍNH NĂNG 4: BẢNG DANH VỌNG (HIGH SCORE LEADERBOARD)
+   ====================================================== */
+function saveHighScore(score, maxStreakVal, pct) {
+  try {
+    const existing = JSON.parse(localStorage.getItem('bachDangHighScores') || '[]');
+    existing.push({
+      score, maxStreak: maxStreakVal, pct,
+      date: new Date().toLocaleDateString('vi-VN'),
+      time: new Date().toLocaleTimeString('vi-VN', {hour:'2-digit',minute:'2-digit'})
+    });
+    // Giữ top 10
+    existing.sort((a,b) => b.score - a.score || b.maxStreak - a.maxStreak);
+    localStorage.setItem('bachDangHighScores', JSON.stringify(existing.slice(0, 10)));
+  } catch(e) {}
+}
+
+function renderHighScores() {
+  try {
+    const scores = JSON.parse(localStorage.getItem('bachDangHighScores') || '[]');
+    if (scores.length === 0) return '<div style="text-align:center;color:var(--ink-soft);padding:20px;">Chưa có kỷ lục nào. Hãy chinh chiến để ghi danh!</div>';
+    let html = `<div style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;">`;
+    const medals = ['🥇','🥈','🥉'];
+    scores.forEach((s, i) => {
+      const medal = medals[i] || `<span style="font-size:0.8rem;color:var(--ink-soft);">#${i+1}</span>`;
+      const pctColor = s.pct >= 80 ? '#1E503F' : s.pct >= 50 ? '#AA820A' : '#8C1D26';
+      html += `
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:${i===0?'rgba(212,175,55,0.12)':'rgba(0,0,0,0.03)'};border-radius:8px;border:1px solid ${i===0?'var(--gold-royal)':'var(--paper-line)'};">
+          <div style="font-size:1.3rem;flex-shrink:0;">${medal}</div>
+          <div style="flex:1;">
+            <div style="font-weight:800;font-size:0.85rem;color:var(--ink-dark);">${s.score}/${QUESTIONS.length} câu <span style="color:${pctColor};">(${s.pct}%)</span></div>
+            <div style="font-size:0.72rem;color:var(--ink-soft);">🔥 Combo x${s.maxStreak} · ${s.date} ${s.time}</div>
+          </div>
+        </div>
+      `;
+    });
+    html += '</div>';
+    return html;
+  } catch(e) { return '<div>Lỗi tải bảng điểm.</div>'; }
+}
+
+/* ======================================================
+   TÍNH NĂNG 5: CÂU DANH NGÔN LỊCH SỬ (ROTATING QUOTES)
+   ====================================================== */
+const HISTORICAL_QUOTES = [
+  { text: "Đầu thần chưa rơi, xin bệ hạ đừng lo!", author: "— Trần Thủ Độ" },
+  { text: "Ta thà làm quỷ nước Nam còn hơn làm vương đất Bắc!", author: "— Trần Bình Trọng" },
+  { text: "Phá cường địch, báo hoàng ân.", author: "— Trần Quốc Toản (lá cờ 6 chữ vàng)" },
+  { text: "Nếu bệ hạ muốn hàng, xin hãy chém đầu thần trước đã.", author: "— Trần Quốc Tuấn (Hưng Đạo Vương)" },
+  { text: "Vua tôi đồng lòng, anh em hòa thuận, cả nước góp sức, giặc tự tan.", author: "— Hưng Đạo Vương Trần Quốc Tuấn" },
+  { text: "Đánh! Đánh! Đánh!", author: "— Các bô lão tại Hội nghị Diên Hồng (1284)" },
+  { text: "Sát Thát! Sát Thát! Sát Thát!", author: "— Khẩu hiệu quân dân Đại Việt ba lần kháng chiến" },
+  { text: "Nhân tài như lá mùa thu, tuấn kiệt như sao buổi sớm.", author: "— Nguyễn Trãi (đời sau nhớ về hào kiệt Trần)" },
+  { text: "Thuyền theo lái, gái theo chồng — lòng dân theo nhà Trần như nước về nguồn.", author: "— Ca dao lịch sử Đại Việt" },
+  { text: "Lấy dân làm gốc, hội tụ lòng dân — đó là bí quyết đánh tan quân Nguyên Mông.", author: "— Nhận định sử học hiện đại" },
+];
+let quoteRotateInterval = null;
+let currentQuoteIdx = 0;
+
+function startQuoteRotation() {
+  clearInterval(quoteRotateInterval);
+  currentQuoteIdx = Math.floor(Math.random() * HISTORICAL_QUOTES.length);
+  updateQuoteDisplay();
+  quoteRotateInterval = setInterval(() => {
+    currentQuoteIdx = (currentQuoteIdx + 1) % HISTORICAL_QUOTES.length;
+    updateQuoteDisplay();
+  }, 8000);
+}
+
+function updateQuoteDisplay() {
+  const el = document.getElementById('historicalQuote');
+  if (!el) { clearInterval(quoteRotateInterval); return; }
+  const q = HISTORICAL_QUOTES[currentQuoteIdx];
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.innerHTML = `
+      <span style="font-size:1.1rem;color:var(--gold-dark);line-height:1.3;display:block;margin-bottom:4px;">"${q.text}"</span>
+      <span style="font-size:0.72rem;color:var(--ink-soft);font-style:italic;">${q.author}</span>
+    `;
+    el.style.opacity = '1';
+  }, 300);
+}
+
+/* ======================================================
+   TÍNH NĂNG 6: PARALLAX CURSOR ĐUÔI LỬATƯỜNG VÂN
+   ====================================================== */
+(function initCursorTrail() {
+  const trail = [];
+  const TRAIL_COUNT = 12;
+  const colors = ['#D4AF37','#F7E7B4','#AA820A','#FFF3C4','#8C1D26','#D4AF37'];
+  
+  for (let i = 0; i < TRAIL_COUNT; i++) {
+    const dot = document.createElement('div');
+    dot.style.cssText = `
+      position:fixed;pointer-events:none;z-index:9998;border-radius:50%;
+      width:${4 + i*0.5}px;height:${4 + i*0.5}px;
+      background:${colors[i % colors.length]};
+      opacity:${(TRAIL_COUNT - i) / TRAIL_COUNT * 0.55};
+      transition:transform 0.05s ease;
+      box-shadow:0 0 ${3 + i}px ${colors[i % colors.length]};
+    `;
+    document.body.appendChild(dot);
+    trail.push({ el: dot, x: -100, y: -100 });
+  }
+  
+  let mouseX = -100, mouseY = -100;
+  document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+  
+  function animTrail() {
+    trail[0].x += (mouseX - trail[0].x) * 0.3;
+    trail[0].y += (mouseY - trail[0].y) * 0.3;
+    for (let i = 1; i < TRAIL_COUNT; i++) {
+      trail[i].x += (trail[i-1].x - trail[i].x) * 0.4;
+      trail[i].y += (trail[i-1].y - trail[i].y) * 0.4;
+    }
+    trail.forEach(t => {
+      t.el.style.transform = `translate(${t.x - 4}px, ${t.y - 4}px)`;
+    });
+    requestAnimationFrame(animTrail);
+  }
+  animTrail();
+})();
+
+/* ======================================================
+   HOOK VÀO handleCorrect VÀ handleWrong ĐỂ CẬP NHẬT TÍNH NĂNG MỚI
+   ====================================================== */
+// Bọc lại renderQ để gắn timer và bộ đếm
+const _origRenderIntro = renderIntro;
+window.addEventListener('DOMContentLoaded', () => {});
+
+// Patch: gắn timer vào mỗi lần render câu hỏi
+const _origRenderQ = window.renderQ;
+function patchRenderQ() {
+  // Tìm div questionTimer sau mỗi lần render câu hỏi mới
+  const timerDiv = document.getElementById('questionTimer');
+  if (timerDiv) startQuestionTimer();
+}
+
+// Patch handleCorrect / handleWrong để ghi diary và cập nhật streak
+const _realHandleCorrect = window.handleCorrect;
+window.handleCorrect = function(isShieldSave) {
+  const timeBonus = getTimeBonus();
+  stopQuestionTimer();
+  
+  if (!isShieldSave) {
+    currentStreak++;
+    maxStreak = Math.max(maxStreak, currentStreak);
+    score += timeBonus;
+    addDiaryEntry(idx, true, questionTimeLeft, timeBonus, currentStreak);
+    showComboPopup(currentStreak);
+    updateStreakUI();
+    if (timeBonus > 0) showSpeedBonus(timeBonus);
+  } else {
+    addDiaryEntry(idx, false, questionTimeLeft, 0, currentStreak);
+    currentStreak = 0;
+    updateStreakUI();
+  }
+  
+  if (_realHandleCorrect) _realHandleCorrect(isShieldSave);
+};
+
+window.handleWrong = function() {
+  stopQuestionTimer();
+  showStreakBreak();
+  addDiaryEntry(idx, false, questionTimeLeft, 0, currentStreak);
+  currentStreak = 0;
+  updateStreakUI();
+  if (window._realHandleWrong) window._realHandleWrong();
+};
+
+function showSpeedBonus(bonus) {
+  const pop = document.createElement('div');
+  pop.style.cssText = `position:fixed;top:30%;right:30px;
+    background:linear-gradient(135deg,#D4AF37,#AA820A);color:#3e2603;
+    padding:8px 16px;border-radius:999px;font-weight:900;font-size:0.9rem;
+    z-index:99999;animation:scrollOpen 0.4s ease forwards;
+    font-family:'Playfair Display',serif;box-shadow:0 4px 16px rgba(212,175,55,0.5);`;
+  pop.textContent = `⚡ NHANH! +${bonus} điểm tốc độ`;
+  document.body.appendChild(pop);
+  setTimeout(() => { pop.style.opacity='0'; pop.style.transition='opacity 0.4s'; setTimeout(()=>pop.remove(),400); }, 1800);
+}
+
+/* ======================================================
+   TÍNH NĂNG 7: CHẾ ĐỘ LUYỆN TẬP THEO CHỦ ĐỀ
+   ====================================================== */
+const PRACTICE_TOPICS = [
+  { id:'all', label:'📚 Toàn bộ câu hỏi', questions: QUESTIONS.map((_,i)=>i) },
+  { id:'mc', label:'📝 Chỉ Trắc nghiệm', questions: QUESTIONS.map((_,i)=>i).filter(i=>QUESTIONS[i].type==='mc') },
+  { id:'match', label:'🔗 Chỉ Nối kiến thức', questions: QUESTIONS.map((_,i)=>i).filter(i=>QUESTIONS[i].type==='match') },
+  { id:'order', label:'🔢 Chỉ Sắp xếp thứ tự', questions: QUESTIONS.map((_,i)=>i).filter(i=>QUESTIONS[i].type==='order') },
+  { id:'open', label:'✍️ Chỉ Câu hỏi mở', questions: QUESTIONS.map((_,i)=>i).filter(i=>QUESTIONS[i].type==='open') },
+];
+
+function showPracticeMenu() {
+  const overlay = document.createElement('div');
+  overlay.id = 'practiceOverlay';
+  overlay.style.cssText = `position:fixed;inset:0;background:rgba(30,23,18,0.75);z-index:10000;
+    display:flex;align-items:center;justify-content:center;animation:fadeIn 0.3s ease;`;
+  
+  overlay.innerHTML = `
+    <div style="background:var(--paper-bg);border:3px double var(--gold-royal);border-radius:20px;
+      padding:32px 28px;max-width:480px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,0.4);position:relative;">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:2.5rem;">📖</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:var(--primary-red);">CHẾ ĐỘ LUYỆN TẬP</div>
+        <div style="font-size:0.85rem;color:var(--ink-soft);margin-top:6px;">Chọn chủ đề để ôn luyện theo mục tiêu của bạn</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${PRACTICE_TOPICS.map(t => `
+          <button onclick="startPracticeMode('${t.id}')" 
+            style="padding:13px 18px;background:linear-gradient(180deg,#FBF7EB,#F3E4C1);
+            border:2px solid var(--gold-royal);border-radius:12px;cursor:pointer;
+            font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;
+            color:var(--ink-dark);text-align:left;transition:all 0.2s;display:flex;
+            justify-content:space-between;align-items:center;">
+            <span>${t.label}</span>
+            <span style="color:var(--ink-soft);font-size:0.78rem;">${t.questions.length} câu →</span>
+          </button>
+        `).join('')}
+      </div>
+      <button onclick="document.getElementById('practiceOverlay').remove()" 
+        style="position:absolute;top:14px;right:14px;background:none;border:none;
+        font-size:1.3rem;cursor:pointer;color:var(--ink-soft);">✕</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+function startPracticeMode(topicId) {
+  const topic = PRACTICE_TOPICS.find(t => t.id === topicId);
+  if (!topic || topic.questions.length === 0) return;
+  document.getElementById('practiceOverlay')?.remove();
+  
+  // Tạo custom questions list cho luyện tập
+  const practiceQs = shuffle([...topic.questions]);
+  // Reset state cho luyện tập
+  idx = 0;
+  score = 0;
+  solved = new Array(QUESTIONS.length).fill(false);
+  morale = 50;
+  currentStreak = 0;
+  maxStreak = 0;
+  warDiary = [];
+  strategies.shield.available = true; strategies.shield.active = false;
+  strategies.half.available = true;
+  strategies.hint.available = true;
+  
+  // Tạm hoán đổi QUESTIONS với subset
+  window._originalQuestions = [...QUESTIONS];
+  const tempQs = practiceQs.map(i => QUESTIONS[i]);
+  QUESTIONS.splice(0, QUESTIONS.length, ...tempQs);
+  solved = new Array(QUESTIONS.length).fill(false);
+  
+  ensureAudio();
+  playWarDrum();
+  renderQ();
+}
+
+/* ======================================================
+   TÍNH NĂNG 8: THANH TIẾN TRÌNH ĐẸP VỚI BẢN ĐỒ MINI
+   ====================================================== */
+function renderMiniProgressMap() {
+  const total = QUESTIONS.length;
+  const current = idx;
+  const dots = [];
+  for (let i = 0; i < total; i++) {
+    let color, symbol;
+    if (i < current) {
+      color = solved[i] ? '#1E503F' : '#8C1D26';
+      symbol = solved[i] ? '⚓' : '💀';
+    } else if (i === current) {
+      color = '#D4AF37';
+      symbol = '⛵';
+    } else {
+      color = 'transparent';
+      symbol = '·';
+    }
+    dots.push(`<span title="Câu ${i+1}" style="font-size:${i===current?1.1:0.7}rem;color:${i<current?(solved[i]?'#1E503F':'#8C1D26'):i===current?'#D4AF37':'var(--paper-line)'};">${symbol}</span>`);
+  }
+  return `<div style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center;line-height:1;">${dots.join('')}</div>`;
+}
+
+/* ============ NÚT LUYỆN TẬP VÀ BẢNG ĐIỂM TRONG HUG FIXED PANEL ============ */
+(function addQuickAccessButtons() {
+  // Nút chế độ luyện tập
+  const practiceBtn = document.createElement('button');
+  practiceBtn.style.cssText = `position:fixed;bottom:70px;right:15px;z-index:1000;
+    background:linear-gradient(135deg,#1E503F,#2E7A5F);color:#FDF6E2;border:2px solid #1E503F;
+    padding:9px 14px;border-radius:999px;font-family:inherit;font-weight:700;font-size:0.78rem;
+    cursor:pointer;box-shadow:0 4px 12px rgba(30,80,63,0.35);transition:all 0.2s;`;
+  practiceBtn.innerHTML = '📖 Luyện Tập';
+  practiceBtn.onclick = () => { ensureAudio(); showPracticeMenu(); };
+  practiceBtn.onmouseenter = () => practiceBtn.style.transform = 'translateY(-2px)';
+  practiceBtn.onmouseleave = () => practiceBtn.style.transform = '';
+  document.body.appendChild(practiceBtn);
+
+  // Nút Bảng Danh Vọng
+  const hscoreBtn = document.createElement('button');
+  hscoreBtn.style.cssText = `position:fixed;bottom:115px;right:15px;z-index:1000;
+    background:linear-gradient(135deg,#AA820A,#D4AF37);color:#3e2603;border:2px solid #AA820A;
+    padding:9px 14px;border-radius:999px;font-family:inherit;font-weight:700;font-size:0.78rem;
+    cursor:pointer;box-shadow:0 4px 12px rgba(170,130,10,0.35);transition:all 0.2s;`;
+  hscoreBtn.innerHTML = '🏆 Kỷ Lục';
+  hscoreBtn.onclick = () => showHighScorePanel();
+  hscoreBtn.onmouseenter = () => hscoreBtn.style.transform = 'translateY(-2px)';
+  hscoreBtn.onmouseleave = () => hscoreBtn.style.transform = '';
+  document.body.appendChild(hscoreBtn);
+})();
+
+function showHighScorePanel() {
+  ensureAudio();
+  const existing = document.getElementById('highScorePanel');
+  if (existing) { existing.remove(); return; }
+  
+  const panel = document.createElement('div');
+  panel.id = 'highScorePanel';
+  panel.style.cssText = `position:fixed;bottom:155px;right:15px;z-index:9999;
+    background:var(--paper-bg);border:2.5px solid var(--gold-royal);border-radius:16px;
+    padding:20px;width:300px;max-height:400px;overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,0.35);animation:scrollOpen 0.4s ease;`;
+  panel.innerHTML = `
+    <div style="font-family:'Playfair Display',serif;font-weight:800;color:var(--primary-red);margin-bottom:12px;font-size:1rem;">
+      🏆 Bảng Danh Vọng Kháng Chiến
+    </div>
+    ${renderHighScores()}
+    <button onclick="document.getElementById('highScorePanel')?.remove()" 
+      style="margin-top:12px;width:100%;padding:8px;background:var(--primary-red);color:#fff;
+      border:none;border-radius:8px;cursor:pointer;font-weight:700;font-size:0.82rem;">
+      Đóng ✕
+    </button>
+  `;
+  document.body.appendChild(panel);
+  
+  // Click ngoài để đóng
+  setTimeout(() => {
+    document.addEventListener('click', function outsideClose(e) {
+      if (!panel.contains(e.target) && e.target.textContent !== '🏆 Kỷ Lục') {
+        panel.remove();
+        document.removeEventListener('click', outsideClose);
+      }
+    });
+  }, 100);
+}
+
+/* ============ CẬP NHẬT renderEnd ĐỂ LƯU HIGH SCORE VÀ HIỆN NHẬT KÝ ============ */
+const _origRenderEnd = window.renderEnd;
+// Monkey-patch thông qua tên hàm sau khi tải xong
+document.addEventListener('DOMContentLoaded', () => {});
+
+// Ghi đè hàm renderEnd gốc thông qua reference (nếu tồn tại trong scope global)
+if (typeof renderEnd === 'function') {
+  const __origRenderEnd = renderEnd;
+  window.renderEnd = function() {
+    __origRenderEnd();
+    // Lưu high score sau khi render
+    const total = QUESTIONS.length;
+    const pct = Math.round((score / total) * 100);
+    saveHighScore(score, maxStreak, pct);
+    
+    // Thêm Nhật ký chiến dịch vào trang kết thúc
+    const diarySection = document.createElement('div');
+    diarySection.style.cssText = `margin-top:16px;border-top:1px dashed var(--gold-royal);padding-top:14px;`;
+    diarySection.innerHTML = `
+      <div style="font-family:'Playfair Display',serif;font-size:0.82rem;font-weight:800;color:var(--primary-red-dark);margin-bottom:8px;cursor:pointer;" 
+        onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        📜 Nhật Ký Chiến Dịch (${warDiary.length} trận) ▼
+      </div>
+      <div style="display:none;">${renderWarDiary()}</div>
+    `;
+    const stele = document.querySelector('.stone-stele');
+    if (stele) stele.appendChild(diarySection);
+  };
+}
+
+renderIntro();
+</script>
+</body>
+</html>
